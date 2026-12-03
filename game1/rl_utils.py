@@ -31,7 +31,14 @@ import raylib as rl
 _current_alpha = 1.0
 
 
-def color(r, g, b, a=255):
+def get_alpha():
+    """当前全局透明度（跨模块公开读取，Stage 2.6；长期改为显式 alpha 参数）。"""
+    return _current_alpha
+
+
+def color(r, g=None, b=None, a=255):
+    """创建颜色（应用全局透明度）。支持 color(r, g, b[, a]) 与单 tuple 形式
+    color((r, g, b))；tuple 分支内 alpha 强制 255（与显式传 a 互斥）。"""
     if isinstance(r, tuple):
         r, g, b = r
         a = 255
@@ -40,8 +47,9 @@ def color(r, g, b, a=255):
     return (r, g, b, a)
 
 
-def color_raw(r, g, b, a=255):
-    """创建颜色不应用全局透明度"""
+def color_raw(r, g=None, b=None, a=255):
+    """创建颜色不应用全局透明度。同 color：支持 color_raw(r, g, b[, a])
+    与单 tuple 形式 color_raw((r, g, b))。"""
     if isinstance(r, tuple):
         r, g, b = r
         a = 255

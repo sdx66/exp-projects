@@ -1,34 +1,34 @@
 {
-  "comment": "配方与物品数据。运行时由 gamedata.py 读取。\nmaterials: 材料定义 class=raw|processed + color + name_cn。\nprocessing: 加工配方 key=规则名; hand/tool=徒手/工具产量(hand=0 徒手不可),\ntime_hand/time_tool 耗时, requires_tool 必需工具, requires_tech 科技前置。\ntools: 工具合成配方; weapons: 武器合成配方(可装备为塔); 均支持 requires_tech。\n工具可带 mining 段(石镐/铁镐/蒸汽凿岩机): tier 采掘档位、speed 速度系数——开采塔需挂载\nmining 工具才能开采，档位决定可挖矿块(见 blocks.BlockDef.mining_tier)。\ndismantle_refund: 拆塔回收比例。",
+  "comment": "配方与物品数据。运行时由 gamedata.py 读取。\nmaterials: 材料定义 class=raw|processed + color + name_cn + mass_kg(每件质量,公斤——物理尺度注记,\n与方块质量(blocks.mass_kg)同源但跨配方不严格守恒,件为抽象计数单位;UI 按 件×N + 总重 kg 双显示)。\n方块采矿产量自 v13.1 起按 材料密度×harvest_volume_m3(1 格=1m³) 结算，与参考件件数解耦。\nmaterials 新增 density_kg_m3(材料密度, kg/m³): 材料库存按 kg 连续记，体积 = kg ÷ density；\nmass_kg 保留为“参考件”质量（配方/掉落/拆解仍以件数书写，运行时换算成 kg），数值不变。\nprocessing: 加工配方 key=规则名; hand/tool=徒手/工具产量(hand=0 徒手不可),\ntime_hand/time_tool 耗时, requires_tool 必需工具, requires_tech 科技前置。\ntools: 工具合成配方; weapons: 武器合成配方(可装备为塔); 均支持 requires_tech。\nweapons 新增 projectile_speed(抛射初速 m/s)与 knockback(命中冲量 N·s,按敌人质量 mass_kg 换算位移);\nrange 单位为米(格),近战武器 2~3m、弓弩 20~26m。\n工具可带 mining 段(石镐/铁镐/蒸汽凿岩机): tier 采掘档位、speed 速度系数——开采塔需挂载\nmining 工具才能开采，档位决定可挖矿块(见 blocks.BlockDef.mining_tier);\n玩家徒手挖掘耗时=方块 hardness_s,背包最优开采工具按 speed×2 加速。\ndismantle_refund: 拆塔金币返还比例（材料不返还）。",
   "dismantle_refund": 0.5,
   "materials": {
-    "dirt": {"class": "raw", "color": [121, 85, 72], "name_cn": "泥土"},
-    "wood": {"class": "raw", "color": [140, 100, 50], "name_cn": "木材"},
-    "stone": {"class": "raw", "color": [145, 145, 145], "name_cn": "石料"},
-    "sand": {"class": "raw", "color": [219, 207, 163], "name_cn": "沙子"},
-    "iron_ore": {"class": "raw", "color": [160, 140, 120], "name_cn": "铁矿石"},
-    "copper_ore": {"class": "raw", "color": [172, 104, 64], "name_cn": "铜矿石"},
-    "hide": {"class": "raw", "color": [150, 110, 70], "name_cn": "兽皮"},
-    "fat": {"class": "raw", "color": [230, 220, 160], "name_cn": "油脂"},
-    "bone": {"class": "raw", "color": [230, 225, 210], "name_cn": "兽骨"},
-    "coal": {"class": "raw", "color": [70, 70, 75], "name_cn": "煤"},
-    "uranium_ore": {"class": "raw", "color": [110, 200, 130], "name_cn": "铀矿石"},
-    "plank": {"class": "processed", "color": [180, 130, 70], "name_cn": "木板"},
-    "cobble": {"class": "processed", "color": [120, 120, 120], "name_cn": "圆石"},
-    "iron_ingot": {"class": "processed", "color": [200, 200, 210], "name_cn": "铁锭"},
-    "copper": {"class": "processed", "color": [210, 122, 72], "name_cn": "粗铜"},
-    "bronze": {"class": "processed", "color": [172, 122, 62], "name_cn": "青铜"},
-    "rope": {"class": "processed", "color": [160, 130, 80], "name_cn": "绳索"},
-    "glue": {"class": "processed", "color": [180, 140, 60], "name_cn": "胶黏剂"},
-    "bone_ware": {"class": "processed", "color": [235, 230, 215], "name_cn": "骨器"},
-    "bloom": {"class": "processed", "color": [160, 152, 146], "name_cn": "铁块"},
-    "nuclear_fuel": {"class": "processed", "color": [90, 220, 120], "name_cn": "核燃料"}
+    "dirt": {"class": "raw", "color": [121, 85, 72], "name_cn": "泥土", "mass_kg": 1600, "density_kg_m3": 1600},
+    "wood": {"class": "raw", "color": [140, 100, 50], "name_cn": "木材", "mass_kg": 500, "density_kg_m3": 500},
+    "stone": {"class": "raw", "color": [145, 145, 145], "name_cn": "石料", "mass_kg": 2500, "density_kg_m3": 2500},
+    "sand": {"class": "raw", "color": [219, 207, 163], "name_cn": "沙子", "mass_kg": 1600, "density_kg_m3": 1600},
+    "iron_ore": {"class": "raw", "color": [160, 140, 120], "name_cn": "铁矿石", "mass_kg": 3, "density_kg_m3": 2500},
+    "copper_ore": {"class": "raw", "color": [172, 104, 64], "name_cn": "铜矿石", "mass_kg": 5, "density_kg_m3": 2600},
+    "hide": {"class": "raw", "color": [150, 110, 70], "name_cn": "兽皮", "mass_kg": 8, "density_kg_m3": 900},
+    "fat": {"class": "raw", "color": [230, 220, 160], "name_cn": "油脂", "mass_kg": 3, "density_kg_m3": 900},
+    "bone": {"class": "raw", "color": [230, 225, 210], "name_cn": "兽骨", "mass_kg": 2, "density_kg_m3": 1800},
+    "coal": {"class": "raw", "color": [70, 70, 75], "name_cn": "煤", "mass_kg": 0.4, "density_kg_m3": 800},
+    "uranium_ore": {"class": "raw", "color": [110, 200, 130], "name_cn": "铀矿石", "mass_kg": 15, "density_kg_m3": 3000},
+    "plank": {"class": "processed", "color": [180, 130, 70], "name_cn": "木板", "mass_kg": 25, "density_kg_m3": 500},
+    "cobble": {"class": "processed", "color": [120, 120, 120], "name_cn": "圆石", "mass_kg": 1250, "density_kg_m3": 2500},
+    "iron_ingot": {"class": "processed", "color": [200, 200, 210], "name_cn": "铁锭", "mass_kg": 2, "density_kg_m3": 7870},
+    "copper": {"class": "processed", "color": [210, 122, 72], "name_cn": "粗铜", "mass_kg": 6, "density_kg_m3": 8940},
+    "bronze": {"class": "processed", "color": [172, 122, 62], "name_cn": "青铜", "mass_kg": 6.5, "density_kg_m3": 8800},
+    "rope": {"class": "processed", "color": [160, 130, 80], "name_cn": "绳索", "mass_kg": 1, "density_kg_m3": 300},
+    "glue": {"class": "processed", "color": [180, 140, 60], "name_cn": "胶黏剂", "mass_kg": 0.5, "density_kg_m3": 1200},
+    "bone_ware": {"class": "processed", "color": [235, 230, 215], "name_cn": "骨器", "mass_kg": 1, "density_kg_m3": 1800},
+    "bloom": {"class": "processed", "color": [160, 152, 146], "name_cn": "铁块", "mass_kg": 2.5, "density_kg_m3": 5000},
+    "nuclear_fuel": {"class": "processed", "color": [90, 220, 120], "name_cn": "核燃料", "mass_kg": 12, "density_kg_m3": 10000}
   },
   "processing": {
     "wood->plank": {
       "in": "wood", "out": "plank",
-      "hand": 1, "tool": 2,
-      "time_hand": 1.0, "time_tool": 0.4,
+      "hand": 3, "tool": 6,
+      "time_hand": 12.0, "time_tool": 6.0,
       "requires_tool": null,
       "requires_tech": []
     },
@@ -106,6 +106,7 @@
   "tools": {
     "saw": {
       "label_cn": "石锯",
+      "mass_kg": 3, "volume_m3": 0.012,
       "recipe": {"plank": 2, "cobble": 2},
       "applies": "wood->plank",
       "color": [180, 180, 190],
@@ -113,6 +114,7 @@
     },
     "hammer": {
       "label_cn": "锤子",
+      "mass_kg": 4, "volume_m3": 0.008,
       "recipe": {"cobble": 2, "plank": 1},
       "applies": "stone->cobble",
       "color": [120, 120, 120],
@@ -120,6 +122,7 @@
     },
     "bloomery": {
       "label_cn": "块炼炉",
+      "mass_kg": 120, "volume_m3": 0.15,
       "recipe": {"cobble": 6, "sand": 2},
       "applies": "iron_ore->bloom",
       "color": [150, 130, 110],
@@ -127,6 +130,7 @@
     },
     "forge": {
       "label_cn": "锻造装置",
+      "mass_kg": 80, "volume_m3": 0.12,
       "recipe": {"cobble": 5, "plank": 2, "hide": 1},
       "applies": "bloom->iron_ingot",
       "color": [120, 120, 128],
@@ -134,6 +138,7 @@
     },
     "hafting": {
       "label_cn": "装柄·复合工具",
+      "mass_kg": 1, "volume_m3": 0.005,
       "recipe": {"plank": 2, "hide": 1},
       "applies": "hide->rope",
       "color": [150, 120, 80],
@@ -141,6 +146,7 @@
     },
     "bone_working": {
       "label_cn": "骨·角·象牙器",
+      "mass_kg": 1, "volume_m3": 0.004,
       "recipe": {"bone": 1, "plank": 1},
       "applies": "bone->bone_ware",
       "color": [230, 225, 210],
@@ -148,6 +154,7 @@
     },
     "mortar": {
       "label_cn": "研磨器(杵臼)",
+      "mass_kg": 8, "volume_m3": 0.012,
       "recipe": {"stone": 2, "wood": 1},
       "applies": "hide->glue",
       "color": [120, 120, 120],
@@ -155,6 +162,7 @@
     },
     "grindstone": {
       "label_cn": "磨制石器",
+      "mass_kg": 25, "volume_m3": 0.025,
       "recipe": {"cobble": 3},
       "applies": "cobble->sand",
       "color": [160, 150, 150],
@@ -162,6 +170,7 @@
     },
     "smelter": {
       "label_cn": "熔炼装置",
+      "mass_kg": 100, "volume_m3": 0.16,
       "recipe": {"cobble": 4, "sand": 2},
       "applies": "copper_ore->copper",
       "color": [150, 110, 80],
@@ -169,6 +178,7 @@
     },
     "casting_set": {
       "label_cn": "铸造装置",
+      "mass_kg": 30, "volume_m3": 0.05,
       "recipe": {"cobble": 4, "sand": 4},
       "applies": "copper->bronze",
       "color": [140, 120, 90],
@@ -176,6 +186,7 @@
     },
     "nuclear_refiner": {
       "label_cn": "核燃料精炼装置",
+      "mass_kg": 200, "volume_m3": 0.3,
       "recipe": {"iron_ingot": 2, "copper": 2},
       "applies": "uranium_ore->nuclear_fuel",
       "color": [110, 200, 140],
@@ -183,6 +194,7 @@
     },
     "stone_pick": {
       "label_cn": "石镐",
+      "mass_kg": 2, "volume_m3": 0.006,
       "recipe": {"cobble": 2, "plank": 1},
       "applies": null,
       "mining": {"tier": 1, "speed": 1.0},
@@ -191,6 +203,7 @@
     },
     "iron_pick": {
       "label_cn": "铁镐",
+      "mass_kg": 3, "volume_m3": 0.005,
       "recipe": {"iron_ingot": 2, "plank": 1},
       "applies": null,
       "mining": {"tier": 2, "speed": 2.0},
@@ -199,6 +212,7 @@
     },
     "steam_drill": {
       "label_cn": "蒸汽凿岩机",
+      "mass_kg": 80, "volume_m3": 0.18,
       "recipe": {"iron_ingot": 4, "bronze": 2, "plank": 2},
       "applies": null,
       "mining": {"tier": 3, "speed": 4.0},
@@ -209,24 +223,30 @@
   "weapons": {
     "wood_club": {
       "label_cn": "木棒",
+      "mass_kg": 3, "volume_m3": 0.012,
       "recipe": {"plank": 2},
-      "damage": 8, "range": 3.5, "cooldown": 1.1,
+      "damage": 8, "range": 2.2, "cooldown": 1.1,
+      "projectile_speed": 30, "knockback": 90,
       "install_fee": 10,
       "color": [120, 90, 50],
       "requires_tech": []
     },
     "stone_axe": {
       "label_cn": "石斧",
+      "mass_kg": 4, "volume_m3": 0.01,
       "recipe": {"plank": 1, "cobble": 2},
-      "damage": 14, "range": 4.0, "cooldown": 1.0,
+      "damage": 14, "range": 2.4, "cooldown": 1.0,
+      "projectile_speed": 30, "knockback": 140,
       "install_fee": 20,
       "color": [150, 150, 150],
       "requires_tech": ["stone:B1"]
     },
     "iron_sword": {
       "label_cn": "铁剑",
+      "mass_kg": 2, "volume_m3": 0.004,
       "recipe": {"iron_ingot": 2, "plank": 1},
-      "damage": 24, "range": 5.0, "cooldown": 0.9,
+      "damage": 24, "range": 2.6, "cooldown": 0.9,
+      "projectile_speed": 30, "knockback": 80,
       "install_fee": 40,
       "special": {"bonus_vs": "tank", "bonus_mult": 1.5},
       "color": [200, 200, 210],
@@ -234,8 +254,10 @@
     },
     "sand_sling": {
       "label_cn": "沙弹弓",
+      "mass_kg": 0.5, "volume_m3": 0.002,
       "recipe": {"sand": 3, "plank": 1},
-      "damage": 6, "range": 3.5, "cooldown": 0.5,
+      "damage": 6, "range": 10.0, "cooldown": 0.5,
+      "projectile_speed": 35, "knockback": 40,
       "install_fee": 15,
       "special": {"slow_factor": 0.5, "slow_duration": 1.5},
       "color": [210, 180, 100],
@@ -243,40 +265,50 @@
     },
     "spear": {
       "label_cn": "尖木矛",
+      "mass_kg": 2, "volume_m3": 0.01,
       "recipe": {"wood": 2},
-      "damage": 9, "range": 4.0, "cooldown": 1.0,
+      "damage": 9, "range": 2.8, "cooldown": 1.0,
+      "projectile_speed": 30, "knockback": 70,
       "install_fee": 12,
       "color": [140, 110, 70],
       "requires_tech": []
     },
     "stone_spear": {
       "label_cn": "装柄石尖矛",
+      "mass_kg": 2.5, "volume_m3": 0.01,
       "recipe": {"stone": 2, "plank": 1, "rope": 1},
-      "damage": 13, "range": 4.5, "cooldown": 1.0,
+      "damage": 13, "range": 2.8, "cooldown": 1.0,
+      "projectile_speed": 30, "knockback": 80,
       "install_fee": 22,
       "color": [150, 150, 150],
       "requires_tech": ["stone:B17"]
     },
     "atlatl": {
       "label_cn": "投矛器",
+      "mass_kg": 1, "volume_m3": 0.006,
       "recipe": {"plank": 2, "hide": 1, "rope": 1},
-      "damage": 12, "range": 6.0, "cooldown": 1.2,
+      "damage": 12, "range": 16.0, "cooldown": 1.2,
+      "projectile_speed": 45, "knockback": 60,
       "install_fee": 25,
       "color": [160, 130, 80],
       "requires_tech": ["stone:W3"]
     },
     "bow": {
       "label_cn": "弓",
+      "mass_kg": 1, "volume_m3": 0.01,
       "recipe": {"wood": 2, "rope": 2, "hide": 1},
-      "damage": 10, "range": 7.0, "cooldown": 0.9,
+      "damage": 10, "range": 20.0, "cooldown": 0.9,
+      "projectile_speed": 60, "knockback": 50,
       "install_fee": 30,
       "color": [150, 110, 60],
       "requires_tech": ["stone:W3"]
     },
     "bone_hook": {
       "label_cn": "骨鱼钩",
+      "mass_kg": 0.2, "volume_m3": 0.001,
       "recipe": {"bone_ware": 2, "rope": 1},
-      "damage": 7, "range": 4.0, "cooldown": 0.7,
+      "damage": 7, "range": 9.0, "cooldown": 0.7,
+      "projectile_speed": 35, "knockback": 45,
       "install_fee": 12,
       "special": {"slow_factor": 0.6, "slow_duration": 2.0},
       "color": [230, 225, 210],
@@ -284,8 +316,10 @@
     },
     "fish_net": {
       "label_cn": "渔网",
+      "mass_kg": 2, "volume_m3": 0.02,
       "recipe": {"rope": 3},
-      "damage": 4, "range": 3.0, "cooldown": 0.8,
+      "damage": 4, "range": 8.0, "cooldown": 0.8,
+      "projectile_speed": 30, "knockback": 30,
       "install_fee": 18,
       "special": {"slow_factor": 0.35, "slow_duration": 2.5},
       "color": [180, 160, 120],
@@ -293,8 +327,10 @@
     },
     "snare_trap": {
       "label_cn": "陷阱",
+      "mass_kg": 3, "volume_m3": 0.02,
       "recipe": {"wood": 2, "rope": 1},
-      "damage": 8, "range": 2.5, "cooldown": 1.0,
+      "damage": 8, "range": 2.0, "cooldown": 1.0,
+      "projectile_speed": 25, "knockback": 60,
       "install_fee": 15,
       "special": {"slow_factor": 0.3, "slow_duration": 3.0},
       "color": [120, 110, 90],
@@ -302,24 +338,30 @@
     },
     "metal_spear": {
       "label_cn": "金属矛",
+      "mass_kg": 4, "volume_m3": 0.008,
       "recipe": {"bronze": 1, "wood": 1, "rope": 1},
-      "damage": 18, "range": 5.0, "cooldown": 0.9,
+      "damage": 18, "range": 3.0, "cooldown": 0.9,
+      "projectile_speed": 35, "knockback": 90,
       "install_fee": 32,
       "requires_tech": ["bronze:Z2"],
       "color": [190, 190, 200]
     },
     "short_sword": {
       "label_cn": "短剑",
+      "mass_kg": 2, "volume_m3": 0.004,
       "recipe": {"bronze": 1, "bone_ware": 1, "plank": 1},
-      "damage": 20, "range": 4.5, "cooldown": 0.9,
+      "damage": 20, "range": 2.4, "cooldown": 0.9,
+      "projectile_speed": 30, "knockback": 75,
       "install_fee": 35,
       "requires_tech": ["bronze:Z2"],
       "color": [200, 200, 215]
     },
     "halberd": {
       "label_cn": "戈戟",
+      "mass_kg": 5, "volume_m3": 0.02,
       "recipe": {"bronze": 2, "plank": 2, "rope": 1},
-      "damage": 26, "range": 5.5, "cooldown": 1.1,
+      "damage": 26, "range": 3.2, "cooldown": 1.1,
+      "projectile_speed": 30, "knockback": 110,
       "install_fee": 45,
       "special": {"splash_radius": 1.6, "splash_falloff": 0.6},
       "requires_tech": ["bronze:Z2"],
@@ -327,16 +369,20 @@
     },
     "composite_bow": {
       "label_cn": "复合弓",
+      "mass_kg": 1.2, "volume_m3": 0.01,
       "recipe": {"plank": 2, "rope": 2, "glue": 2},
-      "damage": 16, "range": 8.0, "cooldown": 1.0,
+      "damage": 16, "range": 22.0, "cooldown": 1.0,
+      "projectile_speed": 65, "knockback": 55,
       "install_fee": 40,
       "color": [170, 130, 70],
       "requires_tech": ["stone:B27", "stone:B17"]
     },
     "longbow": {
       "label_cn": "长弓",
+      "mass_kg": 1.5, "volume_m3": 0.012,
       "recipe": {"wood": 3, "rope": 2, "hide": 1},
-      "damage": 14, "range": 9.0, "cooldown": 1.0,
+      "damage": 14, "range": 26.0, "cooldown": 1.0,
+      "projectile_speed": 70, "knockback": 55,
       "install_fee": 35,
       "color": [140, 100, 55],
       "requires_tech": ["stone:W3"]

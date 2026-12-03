@@ -8,6 +8,7 @@ main.py - 游戏入口
     python main.py            显示种子界面
     python main.py 12345      用种子 12345 直接开局
     python main.py --load f   直接载入存档 f
+    python main.py --help     显示用法并退出
 """
 
 import sys
@@ -18,11 +19,16 @@ if os.path.isdir(LIBS_DIR):
     sys.path.insert(0, LIBS_DIR)
 
 import raylib as rl
-from rl_utils import *
+from rl_utils import (begin_drawing, clear_background, color, draw_rect,
+                      draw_rect_lines, draw_text, draw_text_centered,
+                      end_drawing, measure_text, rect)
 
 import config
-import save_system
-from world import Universe, print_terrain_overview
+import ui_config
+import save.io as save_io
+from save.errors import SaveWriteError
+from app.loading import load_game, load_game_result
+from sim.world import Universe, print_terrain_overview
 
 
 # ─── 入口页（种子输入 + 可见菜单） ─────────────────────────
@@ -147,7 +153,7 @@ class SeedScreen:
 
     def _update_save_browser(self):
         """存档浏览器输入处理。↑↓/W/S 选择, Enter 载入, Del 删除(二次确认), Esc 返回。"""
-        # 排空字符队列（BUG-010）：浏览存档时 update() 提前 return，不会走到
+        # 排空字符队列（history#BUG-010）：浏览存档时 update() 提前 return，不会走到
         # 主循环的 GetCharPressed 排空；W/S 等按键产生的字符会滞留队列，
         # Esc 返回种子界面后被一次性灌进种子框，污染种子改变世界。
         while rl.GetCharPressed() > 0:
@@ -163,10 +169,10 @@ class SeedScreen:
             old_scroll = self.save_scroll
             self.save_scroll = max(0, min(max_scroll,
                                           self.save_scroll - int(wheel)))
-            # 选中行跟随视口同向移动（修复 R1-A1）：原实现滚轮后无条件
+            # 选中行跟随视口同向移动（修复 history#R1-A1）：原实现滚轮后无条件
             # _clamp_scroll()，选中行位于视口边缘（初始 0/0 即如此）时滚动
             # 被"保证选中行可见"立即弹回，纯滚轮浏览几乎失效。改为选中随
-            # 视口走，天然满足 BUG-046 的"选中行始终可见"不变式。
+            # 视口走，天然满足 history#BUG-046 的"选中行始终可见"不变式。
             if self.save_scroll != old_scroll:
                 self.save_sel = max(0, min(
                     n - 1, self.save_sel + (self.save_scroll - old_scroll)))
@@ -211,8 +217,15 @@ class SeedScreen:
             self.exit_requested = True
 
     def _open_save_browser(self):
+        # 存档目录不可用（磁盘满/只读/被占用）时 list_saves 抛 SaveWriteError：
+        # 入口页没有主循环兜底，必须在开浏览器前挡住（history#R18-io-savefail）。
+        try:
+            self.saved_items = save_io.list_saves()
+        except (SaveWriteError, OSError) as e:
+            print(f"[错误] 无法读取存档目录: "
+                  f"{getattr(e, 'user_message', e)}")
+            return
         self.browse_saves = True
-        self.saved_items = save_system.list_saves()
         self.save_sel = 0
         self.save_scroll = 0              # 重开总是从顶部开始（不残留上次的滚动）
         self.confirm_delete_path = None   # 清掉跨次残留的删除确认
@@ -226,14 +239,17 @@ class SeedScreen:
             return
         path = self.saved_items[self.save_sel]["path"]
         print(f"[入口] 加载存档: {os.path.basename(path)}")
-        game = save_system.load_game(path)
-        if game:
-            self.loaded_game = game
+        res = load_game_result(path)
+        if res.game is not None:
+            self.loaded_game = res.game
             self.starting = True
+            if res.recovered_from_bak:
+                print("[入口] 注意：已从备份恢复该存档")
         else:
-            # 加载失败（文件缺失/损坏/反序列化异常）不能静默吞掉（BUG-047），
+            # 加载失败（文件缺失/损坏/反序列化异常）不能静默吞掉（history#BUG-047），
             # 明确报错并留在存档浏览器，让玩家知道这次加载没成功。
-            print(f"[错误] 加载失败: {os.path.basename(path)}")
+            print(f"[错误] 加载失败: "
+                  f"{(res.error.user_message if res.error else '未知错误')}")
 
     def _confirm_delete(self):
         """删除选中存档（需二次确认，与游戏内 F8 存档菜单一致）。"""
@@ -242,11 +258,17 @@ class SeedScreen:
         if self.confirm_delete_path is not None:
             path = self.confirm_delete_path
             self.confirm_delete_path = None
-            if save_system.delete_save(path):
+            if save_io.delete_save(path):
                 print(f"[入口] 已删除: {os.path.basename(path)}")
-                self.saved_items = save_system.list_saves()
+                # 目录在删除后不可读（外置盘拔出/权限变化）：保留旧列表并报错，
+                # 不让入口页绘制崩溃（history#R18-io-savefail）。
+                try:
+                    self.saved_items = save_io.list_saves()
+                except (SaveWriteError, OSError) as e:
+                    print(f"[错误] 无法刷新存档列表: "
+                          f"{getattr(e, 'user_message', e)}")
                 self._after_list_refresh()
-                # 删除后列表内容变化，旧行号可能指向另一存档，清掉双击配对（BUG-048）
+                # 删除后列表内容变化，旧行号可能指向另一存档，清掉双击配对（history#BUG-048）
                 self._last_click_row = -1
                 self._last_click_time = -1.0
         else:
@@ -322,7 +344,7 @@ class SeedScreen:
                         self._last_click_time = now
                         self._last_click_row = i
                 return
-        # 点击落在可见行之外（空白区）：清掉双击配对（BUG-049），
+        # 点击落在可见行之外（空白区）：清掉双击配对（history#BUG-049），
         # 否则"点行→点空白→再点同行"会被误判为双击而意外载入。
         if rl.IsMouseButtonPressed(rl.MOUSE_BUTTON_LEFT):
             self._last_click_row = -1
@@ -397,7 +419,7 @@ class SeedScreen:
                 if selected:
                     draw_rect_lines(rect(rx, ry, rw, rh), 1, color(100, 150, 200))
 
-                time_str = save_system.format_time(item["created_at"])
+                time_str = save_io.format_time(item["created_at"])
                 size_kb = item["size"] / 1024
                 label = f"W{item['wave']}  |  种子 {item['seed']}  |  {time_str}  |  {size_kb:.1f}KB"
                 draw_text(label, rx + 16, ry + 7, 16,
@@ -475,24 +497,45 @@ def _create_new_game(seed):
 
 # ─── 命令行参数 ─────────────────────────────────────────────
 
+CLI_USAGE = """用法: python main.py [种子数字 | --load <存档路径> | --help]
+
+    python main.py            显示种子界面（可见菜单）
+    python main.py 12345      用种子 12345 直接开局
+    python main.py hello      文本种子按 crc32 散列为整数种子
+    python main.py --load f   直接载入存档 f
+    python main.py --help     显示本用法并退出
+"""
+
+
 def parse_cli_args(argv):
     """解析命令行参数，返回 ("load", path) | ("seed", int) | ("seed_screen", None)。
 
     非法参数抛 ValueError（带原因），由调用方打印用法并退出，避免 traceback。
+    -h/--help 打印用法后以状态码 0 退出（手工解析，非 argparse，故自行处理，
+    否则会被下方 crc32 分支当文本种子静默开局）。
     """
     if not argv:
         return ("seed_screen", None)
+    if argv[0] in ("-h", "--help"):
+        print(CLI_USAGE, end="" if CLI_USAGE.endswith("\n") else "\n")
+        sys.exit(0)
     if argv[0] == "--load":
         if len(argv) < 2:
             raise ValueError("--load 需要指定存档路径")
         if len(argv) > 2:
             raise ValueError(f"--load 只接受一个存档路径，多余: {' '.join(argv[2:])}")
         return ("load", argv[1])
-    # CLI 种子与种子框 get_seed() 用同一判定（BUG-050）：仅纯 ASCII 数字串走
+    # 未知长选项（--window/--foo …）不得静默当文本种子开局：用户以为在传参数，
+    # 实际会以 crc32("--window") 的种子开一局（history#N2-C1 残余；带第二个
+    # 参数时会被"多余参数"拦下，单独一个则静默开新世界）。单短横线（如 -42）
+    # 仍按文本种子走 crc32，与种子框判定一致（history#BUG-050）。
+    if argv[0].startswith("--"):
+        raise ValueError(f"未知参数: {argv[0]}（载入存档请用 --load <路径>）")
+    # CLI 种子与种子框 get_seed() 用同一判定（history#BUG-050）：仅纯 ASCII 数字串走
     # int()，其余（负号/空白/符号/字母）走 crc32。否则 "python main.py -42" 得到
     # int 种子 -42，而在种子框输入 "-42" 走 crc32 → 同串不同世界。
     arg = argv[0]
-    # 空串种子 == 种子框空输入 == DEFAULT_SEED（BUG-121）：否则 '' 走 crc32
+    # 空串种子 == 种子框空输入 == DEFAULT_SEED（history#BUG-121）：否则 '' 走 crc32
     # 得到 0，而种子框空输入返回 DEFAULT_SEED，同语义两种输入各生一个世界。
     if arg == "":
         seed = config.DEFAULT_SEED
@@ -510,14 +553,27 @@ def parse_cli_args(argv):
 # ─── 主函数 ──────────────────────────────────────────────────
 
 def _run_game_loop(game):
-    """游戏主循环。无论正常退出还是中途抛异常，都保证卸载渲染器并关窗。"""
+    """游戏主循环（7.2.5 固定步长三段式）。
+
+    begin → advance → end，每渲染帧：
+    1. begin：真实帧时间入 FixedStepClock 累加器（上限 1/30、倍速放大、
+       伪暂停不累计）；
+    2. advance：按累计结算 N 个 1/60 固定步长模拟步（单帧最多 MAX_STEPS，
+       大本营被毁提前终止）；
+    3. end：每渲染帧一次——相机/输入（在模拟之后，用户确认语义）/FPS/天气。
+    无论正常退出还是中途抛异常，都保证卸载渲染器并关窗。
+    """
+    from fixed_step import FixedStepClock
+    from app.frame import run_frame
+    clock = FixedStepClock()
     try:
         while rl.WindowShouldClose() is False:
-            dt = min(rl.GetFrameTime(), 1 / 30)
-            game.update(dt)
+            # ── 1+2+3：时钟结算 → N×1/60 模拟步 → end_frame（输入在模拟之后，
+            # 天气按实际模拟时长推进），与 Game.update 共用 app/frame.run_frame
+            run_frame(game, clock, rl.GetFrameTime())
             game.render()
 
-            # 存档加载替换（F8 菜单载入新存档时）
+            # 存档加载替换（history#F8 菜单载入新存档时）
             pending = getattr(game, "_pending_replace", None)
             if pending:
                 game.renderer.unload()
@@ -546,6 +602,16 @@ def _run_game_loop(game):
 
 
 def main():
+    from log import configure as _configure_logging
+    _configure_logging()  # 应用日志（raylib trace 级别由下方 LOG_LEVEL 控制）
+    # CLI 先解析（history#R8C-02）：--help/非法参数必须在 InitWindow 之前结束，
+    # 否则先开窗——无显示环境下用法提示反而先失败，且会无谓闪窗。
+    try:
+        mode, value = parse_cli_args(sys.argv[1:])
+    except ValueError as e:
+        print(f"[错误] {e}")
+        print("用法: python main.py [种子数字 | --load <存档路径>]")
+        return
     rl.SetConfigFlags(rl.FLAG_VSYNC_HINT | rl.FLAG_WINDOW_RESIZABLE)
     rl.InitWindow(config.WINDOW_WIDTH, config.WINDOW_HEIGHT,
                   config.WINDOW_TITLE.encode("utf-8"))
@@ -560,51 +626,60 @@ def main():
     rl.SetTargetFPS(config.TARGET_FPS)
 
     game = None
+    window_closed = False  # M1: 创建段统一收口，异常路径兜底关窗（避免漏关）
 
     try:
-        mode, value = parse_cli_args(sys.argv[1:])
-    except ValueError as e:
-        print(f"[错误] {e}")
-        print("用法: python main.py [种子数字 | --load <存档路径>]")
-        rl.CloseWindow()
-        return
-
-    if mode == "load":
-        # --load <path> 直接载入存档
-        print(f"[初始化] 载入存档: {value}")
-        game = save_system.load_game(value)
-        if game is None:
-            print("[错误] 无法加载存档")
-            rl.CloseWindow()
-            return
-    elif mode == "seed":
-        # 命令行传入种子，跳过种子界面
-        game = _create_new_game(value)
-    else:
-        # 无参数：显示种子界面（可见菜单）
-        seed_screen = SeedScreen()
-        while rl.WindowShouldClose() is False and not seed_screen.exit_requested:
-            seed_screen.update(rl.GetFrameTime())
-            seed_screen.draw()
-            if seed_screen.is_ready():
-                break
-        # 种子界面期间点了窗口 X 或按了 Esc：直接退出，不再生成宇宙
-        if rl.WindowShouldClose() or seed_screen.exit_requested:
-            rl.CloseWindow()
-            return
-
-        loaded = seed_screen.get_loaded_game()
-        if loaded:
-            game = loaded
-            print("[初始化] 已从存档载入")
+        if mode == "load":
+            # --load <path> 直接载入存档
+            print(f"[初始化] 载入存档: {value}")
+            game = load_game(value)
+            if game is None:
+                print("[错误] 无法加载存档")
+                rl.CloseWindow()
+                window_closed = True
+                return
+        elif mode == "seed":
+            # 命令行传入种子，跳过种子界面
+            game = _create_new_game(value)
         else:
-            seed = seed_screen.get_seed()
-            game = _create_new_game(seed)
+            # 无参数：显示种子界面（可见菜单）
+            seed_screen = SeedScreen()
+            while rl.WindowShouldClose() is False and not seed_screen.exit_requested:
+                seed_screen.update(rl.GetFrameTime())
+                seed_screen.draw()
+                if seed_screen.is_ready():
+                    break
+            # 种子界面期间点了窗口 X 或按了 Esc：直接退出，不再生成宇宙
+            if rl.WindowShouldClose() or seed_screen.exit_requested:
+                rl.CloseWindow()
+                window_closed = True
+                return
+
+            loaded = seed_screen.get_loaded_game()
+            if loaded:
+                game = loaded
+                print("[初始化] 已从存档载入")
+            else:
+                seed = seed_screen.get_seed()
+                game = _create_new_game(seed)
+    finally:
+        # 创建阶段抛异常 → 此处兜底关窗（game 仍 None 且未显式关过窗）。
+        # 成功路径 game 非 None，交给 _run_game_loop 的 finally 关窗，不二次关闭。
+        if not window_closed and game is None:
+            rl.CloseWindow()
 
     print("\n[提示] 游戏运行中。按 Esc 取消操作/关闭面板；关闭窗口请点右上角 X。")
-    print("[提示] V: 2D/3D | T: 科技面板(再按T关闭) | B: 加工 | X: 拆除 | R: 挖掘 | F: 放置方块 | K: 传送带")
+    print(f"[提示] V: 2D/3D | T: 科技面板(再按T关闭) | B: 加工 | "
+          f"{ui_config.KEY_POWER_MODE}: 电力 | X: 拆除 | R: 挖掘 | F: 放置方块 | K: 传送带")
     print("[提示] H: 武器库 | P: 刷怪点波次面板 | Z/C: 相机上浮/下潜 | F5: 快速存档 | F8: 存档管理")
     print("[提示] ;/,: 倍速档位(1x/1.5x/2x/3x/4x/6x/8x，顶栏可点) | F10: 设置（显示进攻路线/小地图/路线透明度，持久化）")
+
+    # 小地图其余倍程后台预计算（磁盘缓存命中则近乎瞬时）：避免快速平移
+    # 切倍程时 400–500ms 主线程烘焙卡顿。失败不影响游戏。
+    try:
+        game.minimap.start_background_precompute(game.universe)
+    except Exception as exc:
+        print(f"[警告] 小地图预计算启动失败（忽略）: {exc}")
 
     _run_game_loop(game)
 

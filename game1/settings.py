@@ -1,7 +1,7 @@
 """
 settings.py - 玩家设置持久化（零外部依赖，仅 json/os）
 
-与存档系统（save_system.py）分离：存档存"对局状态"，本模块存"玩家偏好"，
+与存档系统（save/ 包）分离：存档存"对局状态"，本模块存"玩家偏好"，
 跨对局生效，与具体世界/种子无关。
 
 - 文件位置：<项目根>/settings.json（与 tower_defense/ 同级）
@@ -16,6 +16,9 @@ settings.py - 玩家设置持久化（零外部依赖，仅 json/os）
 
 import json
 import os
+from log import get_logger
+
+log = get_logger("settings")
 
 # ui_config 是 UI 层常量模块（无重依赖）；minimap 默认值以其为单一事实来源，
 # 避免两处各写一份 True。ui_config 不可用时（极少）兜底 True。
@@ -95,7 +98,7 @@ def save(settings):
             json.dump(clean, f, ensure_ascii=False, indent=2)
         os.replace(tmp, SETTINGS_PATH)
     except OSError as e:
-        print(f"[设置] 写入失败: {type(e).__name__}: {e}")
+        log.warning("[设置] 写入失败: %s: %s", type(e).__name__, e)
         try:
             if os.path.exists(tmp):
                 os.remove(tmp)

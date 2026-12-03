@@ -1,5 +1,5 @@
 {
-  "comment": "敌人数据。运行时由 gamedata.py 读取并构建 entities.ENEMY_TYPES / 掉落表 / 地形速度。\nglobal: 跨类型的全局参数。types: 每类 base_health/base_speed/base_reward + color + personality + environment + attack + drops[[材料,数量],...]。\nterrain_speed: 各生物群系对敌人速度的全局默认倍率（类型 environment.terrain_speed 可逐类型覆盖）。\npersonality（连续数值，寻路偏好）: direct 直线偏好 / terrain_aware 地形敏感(坡度代价系数) / aggressive 侵略性 / wobble 摆动幅度 /\n  climb_limit 可攀爬高差上限(格,超出需挖掘或绕行) / fall_limit 可下落高差上限(格,超出则寻路拒绝下行使该边禁行) / dig_speed 挖掘速度(块/秒,0=不可挖) /\n  crowd_avoidance 拥挤厌恶(0=喜欢扎堆,1=极力避开) / detour_tolerance 绕远容忍(可接受路程/直线距离比) /\n  tower_hostility 拆塔意愿(0=绕开塔,1=乐于拆塔)。\nenvironment（按类型的气候/地面响应）: weather_speed.rain|.snow 满强度雨/雪时的速度倍率(随强度连续插值) /\n  terrain_speed 覆盖全局群系倍率 / surface_affinity 按表面方块的速度倍率。\nattack: 近战攻击塔的 damage/cooldown(秒)/range(格)。",
+  "comment": "敌人数据。运行时由 gamedata.py 读取并构建 entities.ENEMY_TYPES / 掉落表 / 地形速度。\nglobal: 跨类型的全局参数。types: 每类 base_health/base_speed(米/秒,1格=1米) + color + body(mass_kg 质量/height_m 身高/width_m 盒宽) + personality + environment + attack + drops[[材料,数量],...]。\nbody: mass_kg 参与击退动量(J/mass=Δv)与摔伤; fall_damage_mult 摔伤系数(重甲减半)。\nterrain_speed: 各生物群系对敌人速度的全局默认倍率（类型 environment.terrain_speed 可逐类型覆盖）。\npersonality（连续数值，寻路偏好）: direct 直线偏好 / terrain_aware 地形敏感(坡度代价系数) / aggressive 侵略性 / wobble 摆动幅度 /\n  climb_limit 可攀爬高差上限(格,超出需挖掘或绕行) / fall_limit 可下落高差上限(格,超出则寻路拒绝下行使该边禁行) /\n  dig_power 挖掘能力(倍率: 耗时=方块hardness_s×0.5÷dig_power,0=不可挖;旧档缺省时回退旧 dig_speed×2) / crowd_avoidance 拥挤厌恶(0=喜欢扎堆,1=极力避开) /\n  detour_tolerance 绕远容忍(可接受路程/直线距离比) / tower_hostility 拆塔意愿(0=绕开塔,1=乐于拆塔)。\nenvironment（按类型的气候/地面响应）: weather_speed.rain|.snow 满强度雨/雪时的速度倍率(随强度连续插值) /\n  terrain_speed 覆盖全局群系倍率 / surface_affinity 按表面方块的速度倍率。\nattack: 近战攻击塔的 damage/cooldown(秒)/range(米,近战臂展)。",
   "global": {
     "base_damage": 5,
     "health_growth": 1.08,
@@ -19,12 +19,13 @@
   "types": {
     "regular": {
       "base_health": 25,
-      "base_speed": 2.0,
+      "base_speed": 1.8,
       "base_reward": 10,
       "color": [180, 60, 60],
+      "body": {"mass_kg": 75, "height_m": 1.7, "width_m": 0.45, "fall_damage_mult": 1.0},
       "personality": {
         "direct": 0.5, "terrain_aware": 0.5, "aggressive": 0.5, "wobble": 0.5,
-        "climb_limit": 1.5, "fall_limit": 3, "dig_speed": 0.6, "crowd_avoidance": 0.5,
+        "climb_limit": 1.5, "fall_limit": 3, "dig_power": 1.2, "crowd_avoidance": 0.5,
         "detour_tolerance": 1.5, "tower_hostility": 0.35
       },
       "environment": {
@@ -33,16 +34,17 @@
         "surface_affinity": {"snow": 0.85, "sand": 0.95}
       },
       "attack": {"damage": 4, "cooldown": 1.2, "range": 1.4},
-      "drops": [["wood", 2], ["stone", 2], ["hide", 1]]
+      "drops": [["wood", 1], ["stone", 1], ["hide", 1]]
     },
     "fast": {
       "base_health": 15,
-      "base_speed": 4.0,
+      "base_speed": 4.5,
       "base_reward": 8,
       "color": [220, 150, 40],
+      "body": {"mass_kg": 55, "height_m": 1.6, "width_m": 0.35, "fall_damage_mult": 1.0},
       "personality": {
         "direct": 0.9, "terrain_aware": 0.2, "aggressive": 0.8, "wobble": 0.8,
-        "climb_limit": 1.0, "fall_limit": 2, "dig_speed": 0.2, "crowd_avoidance": 0.15,
+        "climb_limit": 1.0, "fall_limit": 2, "dig_power": 0.6, "crowd_avoidance": 0.15,
         "detour_tolerance": 1.25, "tower_hostility": 0.15
       },
       "environment": {
@@ -55,12 +57,13 @@
     },
     "tank": {
       "base_health": 75,
-      "base_speed": 1.0,
+      "base_speed": 1.2,
       "base_reward": 25,
       "color": [100, 80, 160],
+      "body": {"mass_kg": 650, "height_m": 2.0, "width_m": 0.9, "fall_damage_mult": 0.5},
       "personality": {
         "direct": 0.2, "terrain_aware": 0.9, "aggressive": 0.3, "wobble": 0.3,
-        "climb_limit": 2.5, "fall_limit": 5, "dig_speed": 1.5, "crowd_avoidance": 0.9,
+        "climb_limit": 2.5, "fall_limit": 5, "dig_power": 3.0, "crowd_avoidance": 0.9,
         "detour_tolerance": 1.9, "tower_hostility": 0.85
       },
       "environment": {
@@ -69,7 +72,7 @@
         "surface_affinity": {"snow": 0.95, "sand": 0.9}
       },
       "attack": {"damage": 10, "cooldown": 2.0, "range": 1.5},
-      "drops": [["iron_ore", 1], ["copper_ore", 1], ["stone", 3], ["bone", 1], ["hide", 2]]
+      "drops": [["iron_ore", 1], ["copper_ore", 1], ["stone", 1], ["bone", 1], ["hide", 1]]
     }
   }
 }

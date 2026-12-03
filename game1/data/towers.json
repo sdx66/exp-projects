@@ -1,11 +1,13 @@
 {
-  "comment": "塔类型数据。运行时由 gamedata.py 读取并构建 entities.TOWER_TYPES。\n字段: name_cn 显示名 / base_damage base_range base_cooldown base_cost 基础属性 /\nbase_hp 塔体生命值(敌人近战拆塔的目标) / requires_tech 科技前置(数组) / slow_* 减速 / splash_* 溅射 /\nbonus_* 针对敌人增伤 / materials 拆除回收材料(经典塔) / color [r,g,b]。\n防御塔(城墙类): no_attack=true 表示塔自身永不索敌开火(仅在被拆时挨打)；\n武器攻击来自挂载(weapon_slots 槽位数)，把已合成的武器放上去才获得攻击力。\nbase_damage/base_range 对 no_attack 塔恒为 0，允许为 0。\n仓储塔: storage_capacity 固定容量(空间单位)，可存材料/武器/工具；\n每件物品占用空间见 items.item_volume(原料1/加工品2/武器·工具6)，存取经仓储窗口。\n加工塔: processing_capacity 固定容量(空间单位，同 item_volume 计)，比仓储塔小；\n工具放入塔内即装配，启用其 requires_tool 配方自动加工；无工具配方在窗口手动点选，\n产物与原料同池存放，存取与加工经加工窗口。\n研究塔: research_attr 基础学识属性(等级制，每级 +config.RESEARCH_ATTR_PER_LEVEL)；\nstorage_capacity 供其存放研究所需工具/材料；station=true 的科技需一座满足条件\n(学识≥attr_req、工具/材料在塔内)的研究塔才能开始研究，研究塔自身无科技前置。\n开采塔: mining 段配置竖井开采——footprint_min/max 占地长宽范围(≥3)、ring 外围圈数\n(默认1，内部 (m-2)*(n-2) 列向下开采)、mine_range 开采深度上限、mine_speed_mult 速度系数、\nbase_mine_time 每块基础耗时(秒)；storage_capacity 为缓冲仓储，belt_export 白名单控制\n导出传送带(手动取回走仓储窗口)；requires_tech 门控科技(steam:sE11)。",
+  "comment": "塔类型数据。运行时由 gamedata.py 读取并构建 entities.TOWER_TYPES。\n物理尺度（1 格 = 1 米）：base_range 射程(米)、base_cooldown 冷却(秒)、\nprojectile_speed 抛射初速(米/秒，攻击塔必填；缺省回退 config.PROJECTILE_SPEED)、\nknockback 命中冲量(N·s，位移 = J ÷ 敌人质量 × config.KNOCKBACK_STAGGER_TIME；0=无击退)。\n字段: name_cn 显示名 / base_damage base_range base_cooldown base_cost 基础属性 /\nbase_hp 塔体生命值(敌人近战拆塔的目标) / requires_tech 科技前置(数组) / slow_* 减速 / splash_* 溅射 /\nbonus_* 针对敌人增伤 / materials 预留材料表(经典塔；v13.1 起建造只扣金币、拆除返 50% 金币，不返材料) / color [r,g,b]。\n防御塔(城墙类): no_attack=true 表示塔自身永不索敌开火(仅在被拆时挨打)；\n武器攻击来自挂载(weapon_slots 槽位数)，把已合成的武器放上去才获得攻击力。\nbase_damage/base_range 对 no_attack 塔恒为 0，允许为 0。\n仓储塔: storage_capacity 固定仓容(m³)，可存材料/武器/工具；材料按 kg 连续记，\n体积 = kg ÷ 材料密度，武器/工具按固定体积；存取经仓储窗口。\n加工塔: processing_capacity 固定仓容(m³，同口径)，比仓储塔小；\n工具放入塔内即装配，启用其 requires_tool 配方自动加工；无工具配方在窗口手动点选，\n产物与原料同池存放，存取与加工经加工窗口。\n研究塔: research_attr 基础学识属性(等级制，每级 +config.RESEARCH_ATTR_PER_LEVEL)；\nstorage_capacity 供其存放研究所需工具/材料；station=true 的科技需一座满足条件\n(学识≥attr_req、工具/材料在塔内)的研究塔才能开始研究，研究塔自身无科技前置。\n开采塔: mining 段配置竖井开采——footprint_min/max 占地长宽范围(≥3)、ring 外围圈数\n(默认1，内部 (m-2)*(n-2) 列向下开采)、mine_range 开采深度上限、mine_speed_mult 速度系数、\n每块耗时 = 方块 hardness_s ÷ (tool_speed × 3)，base_mine_time 为无硬度方块的回退值(秒)；\nstorage_capacity 为缓冲仓储，belt_export 白名单控制\n导出传送带(手动取回走仓储窗口)；requires_tech 门控科技(steam:sE11)。",
   "towers": {
     "stone_thrower": {
       "name_cn": "投石塔",
-      "base_damage": 10,
-      "base_range": 5.0,
-      "base_cooldown": 1.0,
+      "base_damage": 14,
+      "base_range": 12.0,
+      "base_cooldown": 1.6,
+      "projectile_speed": 40,
+      "knockback": 260,
       "base_cost": 50,
       "base_hp": 60,
       "requires_tech": [],
@@ -14,9 +16,11 @@
     },
     "water_cannon": {
       "name_cn": "水炮塔",
-      "base_damage": 15,
-      "base_range": 4.0,
-      "base_cooldown": 0.8,
+      "base_damage": 8,
+      "base_range": 9.0,
+      "base_cooldown": 0.5,
+      "projectile_speed": 50,
+      "knockback": 110,
       "base_cost": 80,
       "base_hp": 55,
       "requires_tech": [],
@@ -30,6 +34,8 @@
       "base_damage": 5,
       "base_range": 3.0,
       "base_cooldown": 0.5,
+      "projectile_speed": 25,
+      "knockback": 20,
       "base_cost": 40,
       "base_hp": 40,
       "requires_tech": [],
@@ -40,9 +46,11 @@
     },
     "metal_tower": {
       "name_cn": "金属塔",
-      "base_damage": 30,
-      "base_range": 7.0,
+      "base_damage": 34,
+      "base_range": 20.0,
       "base_cooldown": 1.2,
+      "projectile_speed": 90,
+      "knockback": 170,
       "base_cost": 200,
       "base_hp": 120,
       "requires_tech": ["iron:U2"],
@@ -153,7 +161,8 @@
         "mine_range": 24,
         "mine_speed_mult": 1.0,
         "base_mine_time": 2.0
-      }
+      },
+      "_note": "base_mine_time 仅作为无 hardness_s 方块的回退耗时；常规耗时 = hardness_s ÷ (tool_speed × 3)"
     }
   }
 }

@@ -3,6 +3,17 @@ ui_config.py - UI/渲染层常量
 从 game.py 和 renderer.py 中提取的魔法数字
 """
 
+# 科技树布局/缩放常量的单一来源是 tech_tree（布局与视口数学都在那儿消费）。
+# 此前 ui_config 另存了一份 TECHTREE_MIN_ZOOM/MAX_ZOOM/LOD_THRESHOLD，与
+# tech_tree.MIN_ZOOM/MAX_ZOOM/LOD_THRESHOLD 构成双真源（数值一致但各自维护，
+# 改一处漏一处）。现改为引用 tech_tree 的活值，消除重复（tests/test_ui_config
+# 只读 ui_config，故在此 re-export 保持其可读性）。
+from tech_tree import (MIN_ZOOM as TECHTREE_MIN_ZOOM,
+                       MAX_ZOOM as TECHTREE_MAX_ZOOM,
+                       LOD_THRESHOLD as TECHTREE_LOD_THRESHOLD,
+                       TECHTREE_CONTENT_TOP as _TT_CONTENT_TOP,
+                       TECHTREE_CONTENT_BOTTOM as _TT_CONTENT_BOTTOM)
+
 # ─── HUD 布局 ──────────────────────────────────────────────
 HUD_TOP_HEIGHT = 40
 HUD_MATERIAL_HEIGHT = 38   # 容纳两行：材料 / 武器
@@ -29,7 +40,15 @@ HUD_TEXT_TOOL = (180, 180, 200)
 HUD_TEXT_SIZE = 14
 HUD_SMALL_TEXT_SIZE = 12
 HUD_TINY_TEXT_SIZE = 11
-HUD_TITLE_TEXT_SIZE = 14
+
+# ─── 屏幕提示里的按键名（显示层唯一来源）─────────────────────
+# 只用于玩家可见的提示文本；真实绑定在 systems/input.py（rl.KEY_*）。
+# tests/test_ui_key_hints.py 按这些名字合成按键并验证"提示 == 实际行为"，
+# 任一侧改动而另一侧没跟上都会红（history#R21-hints：E→Y/V→J/E→G 三次
+# 改键后提示仍停在旧键，玩家照提示按无效）。
+KEY_POWER_MODE = "Y"        # 电力模式开关（input._handle_mode_toggle_hotkeys）
+KEY_STORAGE_CLOSE = "J"     # 仓储面板关闭（input._handle_storage_panel_input）
+KEY_PROCESSING_CLOSE = "G"  # 加工面板关闭（input._handle_processing_panel_input）
 
 # HUD 字体位置
 HUD_WAVE_X = 10
@@ -78,19 +97,20 @@ PANEL_BG_ALPHA = 0.7
 PANEL_OVERLAY_COLOR = (0, 0, 0)
 
 # ─── 科技树面板 ──────────────────────────────────────────────
-# （旧 TECH_PANEL_* 常量已随旧科技面板迁入 ui_tech_tree 一并删除，R4-K1）
+# （旧 TECH_PANEL_* 常量已随旧科技面板迁入 ui_tech_tree 一并删除，history#R4-K1）
 TECHTREE_PANEL_BG = (28, 32, 45, 230)
 TECHTREE_HEADER_H = 40
-TECHTREE_CONTENT_TOP = 68   # 内容区起始 y（表头 40 + 时代签行 24 + 余量 4）
-TECHTREE_CONTENT_BOTTOM = 30  # 内容区底部预留高度（与底栏一致）
-TECHTREE_LABEL_SIZE = 13
+# 内容区上下预留：单一来源 tech_tree（命中测试 node_at 与绘制侧 scissor 必须
+# 用同一对值，见 tech_tree.TECHTREE_CONTENT_TOP 注释）。此处只 re-export。
+TECHTREE_CONTENT_TOP = _TT_CONTENT_TOP
+TECHTREE_CONTENT_BOTTOM = _TT_CONTENT_BOTTOM
 TECHTREE_DESC_SIZE = 12
 TECHTREE_INFO_SIZE = 12
 TECHTREE_BUTTON_SIZE = 14
-TECHTREE_MIN_ZOOM = 0.35
-TECHTREE_MAX_ZOOM = 2.5
-TECHTREE_LOD_THRESHOLD = 0.7
-TECHTREE_DRAG_THRESHOLD = 4
+# 缩放上下限 / LOD 阈值见文件头从 tech_tree 引入的 TECHTREE_MIN_ZOOM /
+# TECHTREE_MAX_ZOOM / TECHTREE_LOD_THRESHOLD（单一来源 tech_tree，勿在此重复定义）。
+# 拖拽判定阈值 tech_tree.DRAG_THRESHOLD_PX 在 ui/tech_tree/input.py 直接用 tt 引用，
+# 本文件不再另存副本。
 
 # 节点颜色（4 态）
 TECHTREE_NODE_LOCKED = (60, 65, 80)
@@ -109,7 +129,9 @@ TECHTREE_ACH_UNLOCKED = (45, 110, 60)
 TECHTREE_INFO_BG = (35, 40, 55, 220)
 TECHTREE_INFO_BORDER = (100, 150, 200)
 TECHTREE_INFO_W = 320
-TECHTREE_INFO_H = 244
+# history#R33-info-wrap：244 → 320，容纳"需:/塔:/产出:"长文本折行（原单行
+# 不换行，实测最长超右缘 251px；折行后需更多纵向空间）
+TECHTREE_INFO_H = 320
 TECHTREE_INFO_X = 12
 TECHTREE_INFO_Y = 52
 
@@ -117,7 +139,6 @@ TECHTREE_INFO_Y = 52
 TECHTREE_CAT_LABEL_SIZE = 11
 
 # 研究按钮
-TECHTREE_BTN_H = 36
 TECHTREE_BTN_BG = (60, 120, 80)
 TECHTREE_BTN_HOVER = (80, 160, 100)
 TECHTREE_BTN_DISABLED = (80, 80, 90)
@@ -140,7 +161,7 @@ TECHTREE_LANE_PROGRESS_BG = (45, 50, 65)
 TECHTREE_LANE_PROGRESS_FG = (120, 200, 255)
 TECHTREE_LANE_CANCEL = (155, 70, 70)
 
-# ─── 加工面板 ──────────────────────────────────────────────
+# ─── 合成/工艺面板 ──────────────────────────────────────────
 CRAFT_PANEL_W = 720
 CRAFT_PANEL_H = 480
 CRAFT_PANEL_BG = (35, 40, 55)
@@ -149,7 +170,6 @@ CRAFT_PANEL_TITLE_COLOR = (220, 220, 240)
 CRAFT_PANEL_TITLE_SIZE = 24
 CRAFT_PANEL_FOOTER_SIZE = 12
 CRAFT_PANEL_FOOTER_COLOR = (160, 160, 180)
-CRAFT_PANEL_SECTION_SIZE = 14
 CRAFT_PANEL_ITEM_SIZE = 12
 CRAFT_PANEL_HEADER_SIZE = 14
 CRAFT_PANEL_HEADER_COLOR = (200, 200, 220)
@@ -251,9 +271,9 @@ TOWER_BAR_KEYS = ["stone_thrower", "water_cannon", "sand_trap", "metal_tower",
 TOWER_BAR_LABELS = ["Stone", "Water", "Sand", "Metal", "Wall", "City", "Fort",
                     "Store", "Proc", "Lab", "Mine"]
 # 热键须避开相机 WASD（W/A/S/D 移动、Q/E 偏航、Z/C 升降、V 2D/3D）：
-# 研究塔用 L（Lab）、开采塔用 N、仓储塔用 J（原 V 与相机 2D/3D 冲突，R6-003），
-# 星堡用 .（句点，原仅鼠标点选无热键，R9-004），电力模式用 Y（原 E 与相机
-# 左偏航冲突，R9-T1），均未与相机及其它 PLAYING 热键冲突。
+# 研究塔用 L（Lab）、开采塔用 N、仓储塔用 J（原 V 与相机 2D/3D 冲突，history#R6-003），
+# 星堡用 .（句点，原仅鼠标点选无热键，history#R9-004），电力模式用 Y（原 E 与相机
+# 左偏航冲突，history#R9-history#T1），均未与相机及其它 PLAYING 热键冲突。
 TOWER_BAR_NUMS = ["1", "2", "3", "4", "9", "0", ".", "J", "G", "L", "N"]
 # 塔栏分段按钮样式
 TOWER_BAR_SEG_BG = (48, 52, 68, 200)
@@ -284,7 +304,7 @@ MINIMAP_SPAWNER_SIZE = 3
 MINIMAP_EDGE_DOT_ACTIVE = (255, 95, 95, 230)      # 出界唤醒点：真方向边缘点
 MINIMAP_EDGE_DOT_SCOUTING = (255, 225, 95, 230)
 MINIMAP_ARROW_COLOR = (255, 235, 140, 235)        # 相机出界方向箭头 + 距离
-# 路径叠加透明度（R1-A4：路径着色已移入 ui_minimap._overlay_paths，
+# 路径叠加透明度（history#R1-A4：路径着色已移入 ui.minimap._overlay_paths，
 # 与 renderer._path_color_for 同为 tan×类型色 50% 混合；此处只留 alpha）
 MINIMAP_PATH_ALPHA = 80
 MINIMAP_CAMERA_COLOR = (255, 255, 255, 210)       # 2D 视野框
@@ -304,19 +324,17 @@ MINIMAP_CONTOUR_LABEL_CAP_RANGE = (2, 20)  # 每条线标签数硬上限（保�
 MINIMAP_CONTOUR_LABEL_COLOR = (35, 25, 15, 255)   # 标签墨色（不透明）
 MINIMAP_CONTOUR_LABEL_HALO = 0.55   # 标签底向白混合比例（地形图留白）
 
-# ─── 设置面板（F10；持久化到 settings.json） ────────────────
+# ─── 设置面板（history#F10；持久化到 settings.json） ────────────────
 SETTINGS_PANEL_W = 520
 SETTINGS_PANEL_ROW_H = 46
 SETTINGS_PANEL_ROW_GAP = 8
 SETTINGS_PANEL_TITLE_SIZE = 24
-SETTINGS_PANEL_HEADER_SIZE = 14
 SETTINGS_PANEL_ITEM_SIZE = 15
-SETTINGS_PANEL_HINT_SIZE = 12
 SETTINGS_PANEL_FOOTER_SIZE = 12
 SETTINGS_PANEL_BG = (30, 34, 48)
 SETTINGS_PANEL_BORDER = (120, 150, 200)
 SETTINGS_PANEL_TITLE_COLOR = (220, 220, 240)
-SETTINGS_PANEL_SECTION_COLOR = (200, 200, 220)
+SETTINGS_PANEL_LABEL_COLOR = (150, 155, 175)   # 行标签（HINT 系灰蓝，区别于标题）
 SETTINGS_PANEL_HINT_COLOR = (150, 155, 175)
 SETTINGS_PANEL_FOOTER_COLOR = (150, 150, 175)
 SETTINGS_PANEL_ROW_BG = (44, 50, 68)

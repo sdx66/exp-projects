@@ -22,7 +22,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:B43_量产陶器_amphora",
-      "name_cn": "B43 量产陶器(amphora)",
+      "name_cn": "B43 量产陶器",
       "order": 0,
       "requires": [
         "bronze:B42",
@@ -40,7 +40,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:军事_常备军",
-      "name_cn": "军事(常备军",
+      "name_cn": "军事",
       "order": 0,
       "requires": [
         "bronze:H1",
@@ -74,7 +74,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:分工与聚落_冶金聚落",
-      "name_cn": "分工与聚落(冶金聚落",
+      "name_cn": "分工与聚落",
       "order": 0,
       "requires": [
         "bronze:Y1",
@@ -92,7 +92,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:医学_草药",
-      "name_cn": "医学(草药",
+      "name_cn": "医学",
       "order": 0,
       "requires": [
         "stone:C1"
@@ -127,7 +127,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:城防_城墙_塔楼_瓮城",
-      "name_cn": "城防(城墙→塔楼→瓮城)",
+      "name_cn": "城防",
       "order": 0,
       "requires": [
         "stone:A12",
@@ -187,7 +187,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:大型结构_拱券",
-      "name_cn": "大型结构(拱券",
+      "name_cn": "大型结构",
       "order": 0,
       "requires": [
         "stone:A1",
@@ -205,7 +205,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:天文历法_观测",
-      "name_cn": "天文历法(观测",
+      "name_cn": "天文历法",
       "order": 0,
       "requires": [
         "stone:K12"
@@ -256,7 +256,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:宫室_宫殿___神庙___仓储",
-      "name_cn": "宫室(宫殿 / 神庙 / 仓储)",
+      "name_cn": "宫室",
       "order": 0,
       "requires": [
         "bronze:E10",
@@ -273,7 +273,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:容器_空心",
-      "name_cn": "容器(空心)",
+      "name_cn": "容器",
       "order": 0,
       "requires": [
         "bronze:Z6"
@@ -304,7 +304,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:工具成熟_锯___套件",
-      "name_cn": "工具成熟(锯 / 套件)",
+      "name_cn": "工具成熟",
       "order": 0,
       "requires": [
         "bronze:Z2"
@@ -322,7 +322,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:度量_称重",
-      "name_cn": "度量(称重",
+      "name_cn": "度量",
       "order": 0,
       "requires": [
         "bronze:L1",
@@ -341,7 +341,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:建材_砖___石___木___灰浆",
-      "name_cn": "建材(砖 / 石 / 木 / 灰浆)",
+      "name_cn": "建材",
       "order": 0,
       "requires": [
         "stone:A7",
@@ -362,7 +362,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:成衣_缝纫___毡___绸",
-      "name_cn": "成衣(缝纫 / 毡 / 绸)",
+      "name_cn": "成衣",
       "order": 0,
       "requires": [
         "bronze:Q1",
@@ -382,7 +382,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:战车_组装",
-      "name_cn": "战车(组装",
+      "name_cn": "战车",
       "order": 0,
       "requires": [
         "bronze:E7",
@@ -402,7 +402,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:护具_胄___甲片",
-      "name_cn": "护具(胄 / 甲片)",
+      "name_cn": "护具",
       "order": 0,
       "requires": [
         "bronze:Z15",
@@ -424,7 +424,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:政权_城邦",
-      "name_cn": "政权(城邦",
+      "name_cn": "政权",
       "order": 0,
       "requires": [
         "bronze:L1",
@@ -445,7 +445,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:数学_计数",
-      "name_cn": "数学(计数",
+      "name_cn": "数学",
       "order": 0,
       "requires": [
         "bronze:L1",
@@ -481,7 +481,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:染整_染料_媒染_推罗紫___印花",
-      "name_cn": "染整(染料→媒染→推罗紫 / 印花)",
+      "name_cn": "染整",
       "order": 0,
       "requires": [
         "stone:C1",
@@ -499,7 +499,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:海运_桨帆船",
-      "name_cn": "海运(桨帆船",
+      "name_cn": "海运",
       "order": 0,
       "requires": [
         "bronze:M4",
@@ -517,7 +517,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:熔炼装置_炉坩埚___鼓风",
-      "name_cn": "熔炼装置(炉坩埚 / 鼓风)",
+      "name_cn": "熔炼装置",
       "order": 0,
       "requires": [
         "stone:B35",
@@ -567,7 +567,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:矿石处理_含硫化矿焙烧",
-      "name_cn": "矿石处理(含硫化矿焙烧)",
+      "name_cn": "矿石处理",
       "order": 0,
       "requires": [],
       "tier": 2,
@@ -639,7 +639,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:纺纱_纤维_纺轮_捻线",
-      "name_cn": "纺纱(纤维→纺轮→捻线)",
+      "name_cn": "纺纱",
       "order": 0,
       "requires": [
         "stone:D1",
@@ -658,7 +658,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:织造_织机_提花_规格",
-      "name_cn": "织造(织机→提花→规格)",
+      "name_cn": "织造",
       "order": 0,
       "requires": [
         "stone:F7"
@@ -674,7 +674,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:艺术文学_错金银",
-      "name_cn": "艺术文学(错金银",
+      "name_cn": "艺术文学",
       "order": 0,
       "requires": [
         "bronze:L1",
@@ -708,7 +708,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:设施_排水___道路",
-      "name_cn": "设施(排水 / 道路)",
+      "name_cn": "设施",
       "order": 0,
       "requires": [
         "stone:A1"
@@ -725,7 +725,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:贸易与战略资源_远程锡铜",
-      "name_cn": "贸易与战略资源(远程锡铜",
+      "name_cn": "贸易与战略资源",
       "order": 0,
       "requires": [
         "stone:K13",
@@ -744,7 +744,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:车轮_实心",
-      "name_cn": "车轮(实心",
+      "name_cn": "车轮",
       "order": 0,
       "requires": [
         "stone:B1"
@@ -760,7 +760,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:还原冶炼",
-      "name_cn": "还原冶炼 ─",
+      "name_cn": "还原冶炼",
       "order": 0,
       "requires": [
         "bronze:Y2",
@@ -800,7 +800,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:铸后处理_退火___冷锻",
-      "name_cn": "铸后处理(退火 / 冷锻)",
+      "name_cn": "铸后处理",
       "order": 0,
       "requires": [
         "stone:J1",
@@ -818,7 +818,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:锡青铜_配比___精调",
-      "name_cn": "锡青铜(配比 / 精调)",
+      "name_cn": "锡青铜",
       "order": 0,
       "requires": [
         "bronze:L8",
@@ -867,7 +867,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:长兵_戈戟",
-      "name_cn": "长兵(戈戟)",
+      "name_cn": "长兵",
       "order": 0,
       "requires": [
         "bronze:Z3",
@@ -903,7 +903,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:音律_铸钟",
-      "name_cn": "音律(铸钟",
+      "name_cn": "音律",
       "order": 0,
       "requires": [
         "bronze:Z1"
@@ -921,7 +921,7 @@
       "desc": "",
       "era": "bronze",
       "id": "bronze:马具_驯马",
-      "name_cn": "马具(驯马",
+      "name_cn": "马具",
       "order": 0,
       "requires": [
         "stone:D1",
@@ -990,7 +990,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:内燃机_四冲程",
-      "name_cn": "内燃机(四冲程",
+      "name_cn": "内燃机",
       "order": 0,
       "requires": [
         "steam:sP1"
@@ -1040,7 +1040,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:化学___元素_周期表",
-      "name_cn": "化学 / 元素(周期表",
+      "name_cn": "化学 / 元素",
       "order": 0,
       "requires": [
         "iron:iM14"
@@ -1074,7 +1074,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:半导体材料_锗硅",
-      "name_cn": "半导体材料(锗硅",
+      "name_cn": "半导体材料",
       "order": 0,
       "requires": [
         "electric:eK13"
@@ -1113,7 +1113,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:发电_发电机",
-      "name_cn": "发电(发电机",
+      "name_cn": "发电",
       "order": 0,
       "requires": [
         "electric:eK1",
@@ -1135,7 +1135,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:合成材料_复合___工程塑料",
-      "name_cn": "合成材料(复合 / 工程塑料)",
+      "name_cn": "合成材料",
       "order": 0,
       "requires": [
         "electric:eH1"
@@ -1153,7 +1153,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:合成材料_酚醛",
-      "name_cn": "合成材料(酚醛",
+      "name_cn": "合成材料",
       "order": 0,
       "requires": [
         "electric:eH6"
@@ -1169,7 +1169,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:合成氨",
-      "name_cn": "合成氨(",
+      "name_cn": "合成氨",
       "order": 0,
       "requires": [
         "steam:sH10"
@@ -1202,7 +1202,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:固体物理_半导体",
-      "name_cn": "固体物理(半导体)",
+      "name_cn": "固体物理",
       "order": 0,
       "requires": [
         "electric:eK8"
@@ -1219,7 +1219,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:固体电子_晶体管",
-      "name_cn": "固体电子(晶体管",
+      "name_cn": "固体电子",
       "order": 0,
       "requires": [
         "electric:eK13",
@@ -1236,7 +1236,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:大跨_悬索___桁架_薄壳网架",
-      "name_cn": "大跨(悬索 / 桁架;薄壳网架)",
+      "name_cn": "大跨",
       "order": 0,
       "requires": [
         "bronze:O1",
@@ -1269,7 +1269,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:工程_隧道___地铁___大坝",
-      "name_cn": "工程(隧道 / 地铁 / 大坝)",
+      "name_cn": "工程",
       "order": 0,
       "requires": [
         "electric:eO3",
@@ -1323,7 +1323,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:战争___国家_总体战",
-      "name_cn": "战争 / 国家(总体战",
+      "name_cn": "战争 / 国家",
       "order": 0,
       "requires": [],
       "tier": 2,
@@ -1374,7 +1374,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:无线电_无线电报_真空管_广播_AM_FM",
-      "name_cn": "无线电(无线电报→真空管→广播→AM/FM)",
+      "name_cn": "无线电",
       "order": 0,
       "requires": [
         "electric:eK1",
@@ -1393,7 +1393,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:机械化_拖拉机_联合收割_全程",
-      "name_cn": "机械化(拖拉机→联合收割→全程)",
+      "name_cn": "机械化",
       "order": 0,
       "requires": [
         "electric:eD4"
@@ -1409,7 +1409,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:核武器_原子弹",
-      "name_cn": "核武器(原子弹",
+      "name_cn": "核武器",
       "order": 0,
       "requires": [
         "electric:eX1",
@@ -1427,7 +1427,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:核物理应用基础_链式反应___临界",
-      "name_cn": "核物理应用基础(链式反应 / 临界)",
+      "name_cn": "核物理应用基础",
       "order": 0,
       "requires": [
         "electric:eK11",
@@ -1444,7 +1444,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:海运_柴油机船___集装箱",
-      "name_cn": "海运(柴油机船 / 集装箱)",
+      "name_cn": "海运",
       "order": 0,
       "requires": [
         "electric:eD4"
@@ -1495,7 +1495,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:火箭_原理",
-      "name_cn": "火箭(原理",
+      "name_cn": "火箭",
       "order": 0,
       "requires": [
         "iron:iX1"
@@ -1511,7 +1511,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:特种合金_高温___耐蚀",
-      "name_cn": "特种合金(高温 / 耐蚀)",
+      "name_cn": "特种合金",
       "order": 0,
       "requires": [
         "electric:eR2"
@@ -1529,7 +1529,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:用电_电动机",
-      "name_cn": "用电(电动机",
+      "name_cn": "用电",
       "order": 0,
       "requires": [
         "electric:eW1"
@@ -1602,7 +1602,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:电车轨道_电车_地铁_电气铁路",
-      "name_cn": "电车轨道(电车→地铁→电气铁路)",
+      "name_cn": "电车轨道",
       "order": 0,
       "requires": [
         "electric:eW1"
@@ -1670,7 +1670,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:石油_钻井",
-      "name_cn": "石油(钻井",
+      "name_cn": "石油",
       "order": 0,
       "requires": [
         "steam:sE1"
@@ -1686,7 +1686,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:石油化工_裂解_烯烃",
-      "name_cn": "石油化工(裂解→烯烃)",
+      "name_cn": "石油化工",
       "order": 0,
       "requires": [
         "electric:eD1"
@@ -1702,7 +1702,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:管理_科学管理",
-      "name_cn": "管理(科学管理",
+      "name_cn": "管理",
       "order": 0,
       "requires": [
         "steam:sM1"
@@ -1721,7 +1721,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:结构_钢框架",
-      "name_cn": "结构(钢框架",
+      "name_cn": "结构",
       "order": 0,
       "requires": [
         "electric:eR1",
@@ -1739,7 +1739,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:绿色革命_品种___配套",
-      "name_cn": "绿色革命(品种 + 配套)",
+      "name_cn": "绿色革命",
       "order": 0,
       "requires": [
         "electric:eN4",
@@ -1758,7 +1758,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:自动化数控_自动机",
-      "name_cn": "自动化数控(自动机",
+      "name_cn": "自动化数控",
       "order": 0,
       "requires": [
         "electric:eL1"
@@ -1776,7 +1776,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:航天_卫星",
-      "name_cn": "航天(卫星",
+      "name_cn": "航天",
       "order": 0,
       "requires": [
         "electric:eR12",
@@ -1797,7 +1797,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:航空_空气动力",
-      "name_cn": "航空(空气动力",
+      "name_cn": "航空",
       "order": 0,
       "requires": [
         "electric:eD4",
@@ -1818,7 +1818,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:航空_飞机_民航_喷气",
-      "name_cn": "航空(飞机→民航→喷气)",
+      "name_cn": "航空",
       "order": 0,
       "requires": [
         "electric:eA1",
@@ -1849,7 +1849,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:计算_计算机",
-      "name_cn": "计算(计算机",
+      "name_cn": "计算",
       "order": 0,
       "requires": [
         "electric:eS12"
@@ -1866,7 +1866,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:轻金属_铝电解_硬铝_镁钛",
-      "name_cn": "轻金属(铝电解→硬铝;镁钛)",
+      "name_cn": "轻金属",
       "order": 0,
       "requires": [
         "electric:eW1"
@@ -1884,7 +1884,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:输配电_变压器",
-      "name_cn": "输配电(变压器",
+      "name_cn": "输配电",
       "order": 0,
       "requires": [
         "electric:eK1",
@@ -1903,7 +1903,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:道路汽车_汽车_量产_大众化_高速",
-      "name_cn": "道路汽车(汽车→量产→大众化→高速)",
+      "name_cn": "道路汽车",
       "order": 0,
       "requires": [
         "electric:eD4",
@@ -1922,7 +1922,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:遗传___分子生物_遗传学",
-      "name_cn": "遗传 / 分子生物(遗传学",
+      "name_cn": "遗传 / 分子生物",
       "order": 0,
       "requires": [
         "iron:iM15",
@@ -1940,7 +1940,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:酸碱基础_染料___炸药___电化学",
-      "name_cn": "酸碱基础(染料 / 炸药 / 电化学)",
+      "name_cn": "酸碱基础",
       "order": 0,
       "requires": [
         "electric:eW1",
@@ -1960,7 +1960,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:量产_流水线",
-      "name_cn": "量产(流水线",
+      "name_cn": "量产",
       "order": 0,
       "requires": [
         "steam:sM8",
@@ -1979,7 +1979,7 @@
       "desc": "",
       "era": "electric",
       "id": "electric:钢_平炉",
-      "name_cn": "钢(平炉",
+      "name_cn": "钢",
       "order": 0,
       "requires": [
         "steam:sR10"
@@ -1989,16 +1989,19 @@
     },
     "iron:proto_蒸汽": {
       "breakthroughs": [
-        "iron:iP1",
-        "iron:iP2",
-        "iron:iP3"
+        "iron:iP5"
       ],
       "desc": "",
       "era": "iron",
       "id": "iron:proto_蒸汽",
-      "name_cn": "proto-蒸汽 ─",
+      "name_cn": "proto-蒸汽",
       "order": 0,
-      "requires": [],
+      "requires": [
+        "iron:iP11",
+        "iron:iP12",
+        "iron:iP4",
+        "stone:J1"
+      ],
       "tier": 3,
       "track": "iP"
     },
@@ -2014,7 +2017,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:传动元件_杠杆_滑轮_齿轮_螺旋_凸轮_曲柄_连杆",
-      "name_cn": "传动元件(杠杆/滑轮/齿轮/螺旋/凸轮/曲柄/连杆)",
+      "name_cn": "传动元件",
       "order": 0,
       "requires": [
         "bronze:Q1"
@@ -2031,7 +2034,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:军事组织_军团_封建骑士_线式常备",
-      "name_cn": "军事组织(军团→封建骑士→线式常备)",
+      "name_cn": "军事组织",
       "order": 0,
       "requires": [
         "iron:iE5",
@@ -2052,7 +2055,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:出版扩散_革命_百科_科学出版_版权",
-      "name_cn": "出版扩散(革命→百科→科学出版→版权)",
+      "name_cn": "出版扩散",
       "order": 0,
       "requires": [
         "iron:iM1",
@@ -2069,7 +2072,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:前处理_轧花",
-      "name_cn": "前处理(轧花)",
+      "name_cn": "前处理",
       "order": 0,
       "requires": [
         "bronze:P1"
@@ -2084,7 +2087,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:加工动力_水力谷磨",
-      "name_cn": "加工动力(水力谷磨)",
+      "name_cn": "加工动力",
       "order": 0,
       "requires": [
         "iron:iP13"
@@ -2097,18 +2100,15 @@
         "iron:iP1",
         "iron:iP2",
         "iron:iP3",
-        "iron:iP4",
-        "iron:iP5"
+        "iron:iP4"
       ],
       "desc": "",
       "era": "iron",
       "id": "iron:动力源_水车卧_立",
-      "name_cn": "动力源(水车卧/立",
+      "name_cn": "动力源",
       "order": 0,
       "requires": [
         "bronze:Z1",
-        "iron:iP11",
-        "iron:iP12",
         "stone:B1",
         "stone:J1"
       ],
@@ -2123,7 +2123,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:化学_炼金术",
-      "name_cn": "化学(炼金术",
+      "name_cn": "化学",
       "order": 0,
       "requires": [
         "bronze:Y1",
@@ -2140,7 +2140,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:医学___生物_系统化",
-      "name_cn": "医学 / 生物(系统化",
+      "name_cn": "医学 / 生物",
       "order": 0,
       "requires": [
         "bronze:M10"
@@ -2159,7 +2159,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:印刷_雕版_活字_金属活字_印刷机_油墨",
-      "name_cn": "印刷(雕版→活字→金属活字→印刷机→油墨)",
+      "name_cn": "印刷",
       "order": 0,
       "requires": [
         "bronze:L1",
@@ -2179,7 +2179,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:取代与基础___专业化_木工_农具_行业_量具",
-      "name_cn": "取代与基础 / 专业化(木工·农具·行业·量具)",
+      "name_cn": "取代与基础 / 专业化",
       "order": 0,
       "requires": [
         "bronze:L1",
@@ -2196,7 +2196,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:土地制度_圈地",
-      "name_cn": "土地制度(圈地)",
+      "name_cn": "土地制度",
       "order": 0,
       "requires": [
         "iron:iE6"
@@ -2213,7 +2213,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:块炼铁_矿识",
-      "name_cn": "块炼铁(矿识",
+      "name_cn": "块炼铁",
       "order": 0,
       "requires": [
         "bronze:Y1",
@@ -2233,7 +2233,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:天文_模型",
-      "name_cn": "天文(模型",
+      "name_cn": "天文",
       "order": 0,
       "requires": [
         "bronze:M4",
@@ -2254,7 +2254,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:导航_罗盘_天文_海图_经纬度",
-      "name_cn": "导航(罗盘→天文→海图→经纬度)",
+      "name_cn": "导航",
       "order": 0,
       "requires": [
         "iron:iM1",
@@ -2274,7 +2274,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:市政_引水渠___道路___规划___排水",
-      "name_cn": "市政(引水渠 / 道路 / 规划 / 排水)",
+      "name_cn": "市政",
       "order": 0,
       "requires": [
         "bronze:O1",
@@ -2295,7 +2295,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:应用机械_谷磨",
-      "name_cn": "应用机械(谷磨",
+      "name_cn": "应用机械",
       "order": 0,
       "requires": [
         "iron:U1",
@@ -2315,7 +2315,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:弹丸膛线_实心",
-      "name_cn": "弹丸膛线(实心",
+      "name_cn": "弹丸膛线",
       "order": 0,
       "requires": [
         "iron:iX8"
@@ -2331,7 +2331,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:战术防御_线式战术___星形要塞",
-      "name_cn": "战术防御(线式战术 / 星形要塞)",
+      "name_cn": "战术防御",
       "order": 0,
       "requires": [
         "iron:iX8",
@@ -2350,7 +2350,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:护具_锁子甲",
-      "name_cn": "护具(锁子甲",
+      "name_cn": "护具",
       "order": 0,
       "requires": [
         "bronze:H11"
@@ -2366,7 +2366,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:攻城械_扭力_配重",
-      "name_cn": "攻城械(扭力→配重)",
+      "name_cn": "攻城械",
       "order": 0,
       "requires": [
         "iron:iP7"
@@ -2384,7 +2384,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:政权_崩溃",
-      "name_cn": "政权(崩溃",
+      "name_cn": "政权",
       "order": 0,
       "requires": [
         "iron:R1"
@@ -2401,7 +2401,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:数学_几何",
-      "name_cn": "数学(几何",
+      "name_cn": "数学",
       "order": 0,
       "requires": [
         "bronze:L1"
@@ -2419,7 +2419,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:方法论_自然哲学",
-      "name_cn": "方法论(自然哲学",
+      "name_cn": "方法论",
       "order": 0,
       "requires": [
         "bronze:L1"
@@ -2434,7 +2434,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:曲柄_连杆",
-      "name_cn": "曲柄+连杆 ─",
+      "name_cn": "曲柄+连杆",
       "order": 0,
       "requires": [
         "bronze:Q1"
@@ -2449,7 +2449,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:机械锻压_水力锻锤",
-      "name_cn": "机械锻压(水力锻锤)",
+      "name_cn": "机械锻压",
       "order": 0,
       "requires": [
         "iron:iP10"
@@ -2467,7 +2467,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:法律制度_法律___封建___行会___城市",
-      "name_cn": "法律制度(法律 / 封建 / 行会 / 城市)",
+      "name_cn": "法律制度",
       "order": 0,
       "requires": [
         "bronze:E1",
@@ -2485,7 +2485,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:火药_配方",
-      "name_cn": "火药(配方",
+      "name_cn": "火药",
       "order": 0,
       "requires": [
         "iron:iM13"
@@ -2503,7 +2503,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:点火机构_引火_火绳_轮锁_燧发",
-      "name_cn": "点火机构(引火→火绳→轮锁→燧发)",
+      "name_cn": "点火机构",
       "order": 0,
       "requires": [
         "iron:iP6",
@@ -2521,7 +2521,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:热处理_退火___淬火___回火",
-      "name_cn": "热处理(退火 / 淬火 / 回火)",
+      "name_cn": "热处理",
       "order": 0,
       "requires": [
         "iron:R4",
@@ -2539,7 +2539,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:物理___光学_光学___经典力学",
-      "name_cn": "物理 / 光学(光学 + 经典力学)",
+      "name_cn": "物理 / 光学",
       "order": 0,
       "requires": [
         "iron:iG3",
@@ -2557,7 +2557,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:玻璃_吹制_平板_光学玻璃",
-      "name_cn": "玻璃(吹制→平板→光学玻璃)",
+      "name_cn": "玻璃",
       "order": 0,
       "requires": [
         "bronze:G4"
@@ -2573,7 +2573,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:知识机构_图书馆",
-      "name_cn": "知识机构(图书馆",
+      "name_cn": "知识机构",
       "order": 0,
       "requires": [
         "bronze:L1"
@@ -2588,7 +2588,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:知识组织_科学社团",
-      "name_cn": "知识组织(科学社团)",
+      "name_cn": "知识组织",
       "order": 0,
       "requires": [
         "iron:iM1"
@@ -2604,7 +2604,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:碳与钢_碳认识",
-      "name_cn": "碳与钢(碳认识",
+      "name_cn": "碳与钢",
       "order": 0,
       "requires": [
         "iron:R2"
@@ -2620,7 +2620,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:种子选育_选种___播种机",
-      "name_cn": "种子选育(选种 + 播种机)",
+      "name_cn": "种子选育",
       "order": 0,
       "requires": [
         "stone:D1",
@@ -2640,7 +2640,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:管形火器_火炮_手铳_攻城炮_野战炮_舰要塞炮",
-      "name_cn": "管形火器(火炮→手铳/攻城炮→野战炮/舰要塞炮)",
+      "name_cn": "管形火器",
       "order": 0,
       "requires": [
         "iron:R6",
@@ -2661,7 +2661,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:类型_哥特教堂___城堡___烟囱玻璃窗___星形要塞",
-      "name_cn": "类型(哥特教堂 / 城堡 / 烟囱玻璃窗 / 星形要塞)",
+      "name_cn": "类型",
       "order": 0,
       "requires": [
         "bronze:O1",
@@ -2682,7 +2682,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:纺纱_手摇_脚踏_锭翼",
-      "name_cn": "纺纱(手摇→脚踏→锭翼)",
+      "name_cn": "纺纱",
       "order": 0,
       "requires": [
         "bronze:P3"
@@ -2698,7 +2698,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:织造_踏板织机_飞梭",
-      "name_cn": "织造(踏板织机→飞梭)",
+      "name_cn": "织造",
       "order": 0,
       "requires": [
         "bronze:P5"
@@ -2715,7 +2715,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:经济_铸币_资本主义_雇佣劳动",
-      "name_cn": "经济(铸币→资本主义→雇佣劳动)",
+      "name_cn": "经济",
       "order": 0,
       "requires": [
         "iron:iL1",
@@ -2737,7 +2737,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:结构_拱券_穹顶_肋拱尖拱_飞扶壁_混凝土",
-      "name_cn": "结构(拱券→穹顶→肋拱尖拱→飞扶壁;混凝土)",
+      "name_cn": "结构",
       "order": 0,
       "requires": [
         "bronze:O4",
@@ -2756,7 +2756,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:耕作制度_三圃",
-      "name_cn": "耕作制度(三圃",
+      "name_cn": "耕作制度",
       "order": 0,
       "requires": [
         "stone:D1",
@@ -2774,7 +2774,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:耕具_重犁_马轭_马蹄铁",
-      "name_cn": "耕具(重犁+马轭+马蹄铁)",
+      "name_cn": "耕具",
       "order": 0,
       "requires": [
         "iron:R1",
@@ -2796,7 +2796,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:船舶_桨帆",
-      "name_cn": "船舶(桨帆",
+      "name_cn": "船舶",
       "order": 0,
       "requires": [
         "bronze:V1",
@@ -2812,7 +2812,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:运河_船闸",
-      "name_cn": "运河(船闸)",
+      "name_cn": "运河",
       "order": 0,
       "requires": [
         "iron:iP7"
@@ -2828,7 +2828,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:远程_长弓___弩",
-      "name_cn": "远程(长弓 / 弩)",
+      "name_cn": "远程",
       "order": 0,
       "requires": [
         "iron:iP6",
@@ -2845,7 +2845,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:量产_水力锻锤",
-      "name_cn": "量产(水力锻锤)",
+      "name_cn": "量产",
       "order": 0,
       "requires": [
         "iron:U8",
@@ -2863,7 +2863,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:钢成熟_坩埚___炒钢___渗碳钢",
-      "name_cn": "钢成熟(坩埚 / 炒钢 / 渗碳钢)",
+      "name_cn": "钢成熟",
       "order": 0,
       "requires": [
         "iron:R6",
@@ -2881,7 +2881,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:铁冷兵_铁兵器_钢刃剑",
-      "name_cn": "铁冷兵(铁兵器→钢刃剑)",
+      "name_cn": "铁冷兵",
       "order": 0,
       "requires": [
         "bronze:H3",
@@ -2902,7 +2902,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:铸造成形_铁可铸后",
-      "name_cn": "铸造成形(铁可铸后)",
+      "name_cn": "铸造成形",
       "order": 0,
       "requires": [
         "bronze:Z1",
@@ -2921,7 +2921,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:铸铁_高炉",
-      "name_cn": "铸铁(高炉",
+      "name_cn": "铸铁",
       "order": 0,
       "requires": [
         "bronze:Y2",
@@ -2940,7 +2940,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:锻打_去渣",
-      "name_cn": "锻打(去渣",
+      "name_cn": "锻打",
       "order": 0,
       "requires": [
         "bronze:Z11",
@@ -2958,7 +2958,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:陆地_驿站",
-      "name_cn": "陆地(驿站",
+      "name_cn": "陆地",
       "order": 0,
       "requires": [
         "iron:iE5",
@@ -2976,7 +2976,7 @@
       "desc": "",
       "era": "iron",
       "id": "iron:陶瓷_釉陶_瓷器_窑温",
-      "name_cn": "陶瓷(釉陶→瓷器←窑温)",
+      "name_cn": "陶瓷",
       "order": 0,
       "requires": [
         "iron:R6",
@@ -3011,7 +3011,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:全链_全机械化",
-      "name_cn": "全链(全机械化",
+      "name_cn": "全链",
       "order": 0,
       "requires": [
         "steam:sF5",
@@ -3030,7 +3030,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:农机_钢犁_收割_脱粒_蒸汽",
-      "name_cn": "农机(钢犁→收割→脱粒→蒸汽)",
+      "name_cn": "农机",
       "order": 0,
       "requires": [
         "steam:sP1",
@@ -3047,7 +3047,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:农艺_轮作___选育科学化",
-      "name_cn": "农艺(轮作 / 选育科学化)",
+      "name_cn": "农艺",
       "order": 0,
       "requires": [
         "iron:iN8",
@@ -3066,7 +3066,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:制造法_互换",
-      "name_cn": "制造法(互换",
+      "name_cn": "制造法",
       "order": 0,
       "requires": [
         "steam:sM1"
@@ -3085,7 +3085,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:劳动社会_工人",
-      "name_cn": "劳动社会(工人",
+      "name_cn": "劳动社会",
       "order": 0,
       "requires": [
         "steam:sS1",
@@ -3102,7 +3102,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:化肥_过磷酸钙___海鸟粪",
-      "name_cn": "化肥(过磷酸钙 / 海鸟粪)",
+      "name_cn": "化肥",
       "order": 0,
       "requires": [
         "steam:sH1"
@@ -3119,7 +3119,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:化肥_过磷酸钙___海鸟粪_氮肥种子",
-      "name_cn": "化肥(过磷酸钙 / 海鸟粪;氮肥种子)",
+      "name_cn": "化肥",
       "order": 0,
       "requires": [
         "steam:sH1"
@@ -3137,7 +3137,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:土木_隧道___铁路土方___城市基建___港口",
-      "name_cn": "土木(隧道 / 铁路土方 / 城市基建 / 港口)",
+      "name_cn": "土木",
       "order": 0,
       "requires": [
         "bronze:O1",
@@ -3156,7 +3156,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:城市市场_城市化___全球贸易___自由贸易",
-      "name_cn": "城市市场(城市化 / 全球贸易 / 自由贸易)",
+      "name_cn": "城市市场",
       "order": 0,
       "requires": [
         "steam:sS1",
@@ -3174,7 +3174,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:复合_多级膨胀",
-      "name_cn": "复合(多级膨胀)",
+      "name_cn": "复合",
       "order": 0,
       "requires": [
         "steam:sP5",
@@ -3192,7 +3192,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:工程科学_学科",
-      "name_cn": "工程科学(学科",
+      "name_cn": "工程科学",
       "order": 0,
       "requires": [
         "iron:iM12",
@@ -3209,7 +3209,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:应用传动_工厂中央动力___移动动力",
-      "name_cn": "应用传动(工厂中央动力 / 移动动力)",
+      "name_cn": "应用传动",
       "order": 0,
       "requires": [
         "stone:J1",
@@ -3232,7 +3232,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:机床_镗",
-      "name_cn": "机床(镗",
+      "name_cn": "机床",
       "order": 0,
       "requires": [
         "iron:iP16",
@@ -3241,7 +3241,7 @@
       "tier": 2,
       "track": "sM"
     },
-    "steam:机械化物流": {
+    "steam:机械化物流_传送带___均分器___立交桥": {
       "breakthroughs": [
         "steam:sV13",
         "steam:sV14",
@@ -3249,7 +3249,7 @@
       ],
       "desc": "",
       "era": "steam",
-      "id": "steam:机械化物流",
+      "id": "steam:机械化物流_传送带___均分器___立交桥",
       "name_cn": "机械化物流",
       "order": 0,
       "requires": [
@@ -3267,7 +3267,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:染料_煤焦油分馏",
-      "name_cn": "染料(煤焦油分馏",
+      "name_cn": "染料",
       "order": 0,
       "requires": [
         "steam:sE10"
@@ -3284,7 +3284,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:桥梁_铁桥_铁路桥_悬索",
-      "name_cn": "桥梁(铁桥→铁路桥;悬索)",
+      "name_cn": "桥梁",
       "order": 0,
       "requires": [
         "steam:sR1",
@@ -3303,7 +3303,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:热力学_卡诺_定律_能量守恒_熵",
-      "name_cn": "热力学(卡诺→定律→能量守恒→熵)",
+      "name_cn": "热力学",
       "order": 0,
       "requires": [
         "steam:sP1"
@@ -3320,7 +3320,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:煤气_干馏",
-      "name_cn": "煤气(干馏",
+      "name_cn": "煤气",
       "order": 0,
       "requires": [
         "stone:J1"
@@ -3337,7 +3337,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:熟铁_搅拌炉",
-      "name_cn": "熟铁(搅拌炉",
+      "name_cn": "熟铁",
       "order": 0,
       "requires": [
         "iron:R7"
@@ -3354,7 +3354,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:燃料应用_焦炭___锅炉燃料___煤焦油",
-      "name_cn": "燃料应用(焦炭 / 锅炉燃料 / 煤焦油)",
+      "name_cn": "燃料应用",
       "order": 0,
       "requires": [
         "steam:sE1",
@@ -3375,7 +3375,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:瓦特核心_分离冷凝___旋转___调速___双向___膨胀",
-      "name_cn": "瓦特核心(分离冷凝 / 旋转 / 调速 / 双向 / 膨胀)",
+      "name_cn": "瓦特核心",
       "order": 0,
       "requires": [
         "iron:iP11",
@@ -3395,7 +3395,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:生产组织_工厂_管理_流水线",
-      "name_cn": "生产组织(工厂→管理→流水线)",
+      "name_cn": "生产组织",
       "order": 0,
       "requires": [
         "steam:sM1",
@@ -3413,7 +3413,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:电磁学_电流磁",
-      "name_cn": "电磁学(电流磁",
+      "name_cn": "电磁学",
       "order": 0,
       "requires": [],
       "tier": 2,
@@ -3431,7 +3431,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:电磁电报_原理",
-      "name_cn": "电磁电报(原理",
+      "name_cn": "电磁电报",
       "order": 0,
       "requires": [
         "steam:sK5"
@@ -3439,13 +3439,13 @@
       "tier": 2,
       "track": "sC"
     },
-    "steam:竖井机械开采": {
+    "steam:竖井机械开采_开采塔": {
       "breakthroughs": [
         "steam:sE11"
       ],
       "desc": "",
       "era": "steam",
-      "id": "steam:竖井机械开采",
+      "id": "steam:竖井机械开采_开采塔",
       "name_cn": "竖井机械开采",
       "order": 0,
       "requires": [
@@ -3464,7 +3464,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:纺纱_珍妮",
-      "name_cn": "纺纱(珍妮",
+      "name_cn": "纺纱",
       "order": 0,
       "requires": [
         "iron:iF1",
@@ -3481,7 +3481,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:织造_动力织_多综多梭",
-      "name_cn": "织造(动力织→多综多梭)",
+      "name_cn": "织造",
       "order": 0,
       "requires": [
         "steam:sP1"
@@ -3498,7 +3498,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:结构_铁框架_钢框架种子_大跨玻璃",
-      "name_cn": "结构(铁框架→钢框架种子;大跨玻璃)",
+      "name_cn": "结构",
       "order": 0,
       "requires": [
         "iron:iG1",
@@ -3514,7 +3514,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:视觉电报_信号塔",
-      "name_cn": "视觉电报(信号塔)",
+      "name_cn": "视觉电报",
       "order": 0,
       "requires": [
         "bronze:O1"
@@ -3531,7 +3531,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:资本金融_资本主义_证券_有限公司",
-      "name_cn": "资本金融(资本主义→证券→有限公司)",
+      "name_cn": "资本金融",
       "order": 0,
       "requires": [
         "iron:iE10"
@@ -3549,7 +3549,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:轮船_明轮_螺旋桨_远洋_铁壳",
-      "name_cn": "轮船(明轮→螺旋桨→远洋;铁壳)",
+      "name_cn": "轮船",
       "order": 0,
       "requires": [
         "steam:sP1",
@@ -3567,7 +3567,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:过渡_运河___收费公路",
-      "name_cn": "过渡(运河 / 收费公路)",
+      "name_cn": "过渡",
       "order": 0,
       "requires": [
         "iron:iO7",
@@ -3586,7 +3586,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:酸碱_硫酸___苏打_Leblanc",
-      "name_cn": "酸碱(硫酸 / 苏打 Leblanc",
+      "name_cn": "酸碱",
       "order": 0,
       "requires": [
         "iron:iM14"
@@ -3604,7 +3604,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:采煤_深井_支护_提升_选煤",
-      "name_cn": "采煤(深井→支护→提升→选煤)",
+      "name_cn": "采煤",
       "order": 0,
       "requires": [
         "steam:sP1",
@@ -3624,7 +3624,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:钢_坩埚量产",
-      "name_cn": "钢(坩埚量产",
+      "name_cn": "钢",
       "order": 0,
       "requires": [
         "iron:R9"
@@ -3644,7 +3644,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:铁路_机车",
-      "name_cn": "铁路(机车",
+      "name_cn": "铁路",
       "order": 0,
       "requires": [
         "steam:sP10",
@@ -3662,7 +3662,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:高压_高压锅炉",
-      "name_cn": "高压(高压锅炉",
+      "name_cn": "高压",
       "order": 0,
       "requires": [
         "steam:sP1"
@@ -3679,7 +3679,7 @@
       "desc": "",
       "era": "steam",
       "id": "steam:高炉_焦炭_热风_大容积",
-      "name_cn": "高炉(焦炭→热风→大容积)",
+      "name_cn": "高炉",
       "order": 0,
       "requires": [
         "iron:iP3",
@@ -3711,7 +3711,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:临时庇护_早_先于农业",
-      "name_cn": "临时庇护(早,先于农业)",
+      "name_cn": "临时庇护",
       "order": 0,
       "requires": [],
       "tier": 2,
@@ -3753,7 +3753,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:作物种植_选",
-      "name_cn": "作物种植(选",
+      "name_cn": "作物种植",
       "order": 0,
       "requires": [
         "stone:B32",
@@ -3768,11 +3768,7 @@
       "track": "N"
     },
     "stone:保存": {
-      "breakthroughs": [
-        "stone:J5",
-        "stone:J10",
-        "stone:J13"
-      ],
+      "breakthroughs": [],
       "desc": "",
       "era": "stone",
       "id": "stone:保存",
@@ -3828,7 +3824,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:分工_性别年龄_专职",
-      "name_cn": "分工(性别年龄→专职)",
+      "name_cn": "分工",
       "order": 0,
       "requires": [
         "stone:B35",
@@ -3861,7 +3857,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:去毒转换_非火",
-      "name_cn": "去毒转换(非火)",
+      "name_cn": "去毒转换",
       "order": 0,
       "requires": [
         "stone:B35",
@@ -3872,14 +3868,11 @@
       "track": "J"
     },
     "stone:去毒预处理知识": {
-      "breakthroughs": [
-        "stone:C2",
-        "stone:C8"
-      ],
+      "breakthroughs": [],
       "desc": "",
       "era": "stone",
       "id": "stone:去毒预处理知识",
-      "name_cn": "去毒预处理知识 ──",
+      "name_cn": "去毒预处理知识",
       "order": 0,
       "requires": [],
       "tier": 3,
@@ -3894,7 +3887,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:发酵_非火",
-      "name_cn": "发酵(非火)",
+      "name_cn": "发酵",
       "order": 0,
       "requires": [
         "stone:N1",
@@ -3912,6 +3905,8 @@
         "stone:J4",
         "stone:J5",
         "stone:J6",
+        "stone:J7",
+        "stone:J8",
         "stone:J9",
         "stone:J10",
         "stone:J16",
@@ -3920,10 +3915,12 @@
       "desc": "",
       "era": "stone",
       "id": "stone:取火___总开关",
-      "name_cn": "取火 ──总开关──",
+      "name_cn": "取火",
       "order": 0,
       "requires": [
+        "stone:B35",
         "stone:B21",
+        "stone:C6",
         "stone:W18"
       ],
       "tier": 2,
@@ -4001,7 +3998,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:圈养驯服链_捕",
-      "name_cn": "圈养驯服链(捕",
+      "name_cn": "圈养驯服链",
       "order": 0,
       "requires": [
         "stone:D2"
@@ -4018,7 +4015,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:基础设施_粮仓_井_灶",
-      "name_cn": "基础设施(粮仓/井/灶)",
+      "name_cn": "基础设施",
       "order": 0,
       "requires": [
         "stone:C5",
@@ -4052,7 +4049,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:家畜驯化_捕",
-      "name_cn": "家畜驯化(捕",
+      "name_cn": "家畜驯化",
       "order": 0,
       "requires": [
         "stone:D2",
@@ -4094,7 +4091,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:成衣_合身_鞋_帽",
-      "name_cn": "成衣(合身/鞋/帽)",
+      "name_cn": "成衣",
       "order": 0,
       "requires": [
         "stone:F7",
@@ -4126,14 +4123,11 @@
       "track": "B"
     },
     "stone:时空知识": {
-      "breakthroughs": [
-        "stone:C3",
-        "stone:C4"
-      ],
+      "breakthroughs": [],
       "desc": "",
       "era": "stone",
       "id": "stone:时空知识",
-      "name_cn": "时空知识 ─",
+      "name_cn": "时空知识",
       "order": 0,
       "requires": [],
       "tier": 3,
@@ -4147,7 +4141,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:步行搬运_负重_识路",
-      "name_cn": "步行搬运(负重/识路)",
+      "name_cn": "步行搬运",
       "order": 0,
       "requires": [
         "stone:C4",
@@ -4165,7 +4159,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:水上_筏_独木舟_桨",
-      "name_cn": "水上(筏→独木舟→桨)",
+      "name_cn": "水上",
       "order": 0,
       "requires": [
         "stone:B1",
@@ -4185,7 +4179,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:永久建材_土坯_石_木构_灰泥",
-      "name_cn": "永久建材(土坯/石/木构/灰泥)",
+      "name_cn": "永久建材",
       "order": 0,
       "requires": [
         "stone:B35",
@@ -4231,29 +4225,18 @@
       "track": "N"
     },
     "stone:烹饪": {
-      "breakthroughs": [
-        "stone:J7",
-        "stone:J8"
-      ],
+      "breakthroughs": [],
       "desc": "",
       "era": "stone",
       "id": "stone:烹饪",
       "name_cn": "烹饪",
       "order": 0,
-      "requires": [
-        "stone:B35",
-        "stone:C6",
-        "stone:J6"
-      ],
+      "requires": [],
       "tier": 3,
       "track": "J"
     },
     "stone:燃料与照明": {
-      "breakthroughs": [
-        "stone:J1",
-        "stone:J16",
-        "stone:J15"
-      ],
+      "breakthroughs": [],
       "desc": "",
       "era": "stone",
       "id": "stone:燃料与照明",
@@ -4270,7 +4253,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:狗_prototype",
-      "name_cn": "狗(prototype)",
+      "name_cn": "狗",
       "order": 0,
       "requires": [
         "stone:D6",
@@ -4286,7 +4269,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:狗的驯化_驯化轨起点",
-      "name_cn": "狗的驯化(驯化轨起点)",
+      "name_cn": "狗的驯化",
       "order": 0,
       "requires": [],
       "tier": 2,
@@ -4299,7 +4282,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:畜力犁_晚",
-      "name_cn": "畜力犁(晚)",
+      "name_cn": "畜力犁",
       "order": 0,
       "requires": [
         "stone:N13"
@@ -4378,7 +4361,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:符号与记录_陶筹",
-      "name_cn": "符号与记录(陶筹)",
+      "name_cn": "符号与记录",
       "order": 0,
       "requires": [
         "stone:B35"
@@ -4411,7 +4394,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:纺织_纤维_纺_织_染",
-      "name_cn": "纺织(纤维→纺→织→染)",
+      "name_cn": "纺织",
       "order": 0,
       "requires": [
         "stone:C1",
@@ -4468,7 +4451,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:聚落防御_围墙_塔楼",
-      "name_cn": "聚落防御(围墙/塔楼)",
+      "name_cn": "聚落防御",
       "order": 0,
       "requires": [
         "stone:A7"
@@ -4483,7 +4466,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:蚕_丝",
-      "name_cn": "蚕(丝)",
+      "name_cn": "蚕",
       "order": 0,
       "requires": [
         "stone:D6",
@@ -4507,7 +4490,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:装柄_复合工具",
-      "name_cn": "装柄/复合工具 ──",
+      "name_cn": "装柄/复合工具",
       "order": 0,
       "requires": [
         "stone:J1",
@@ -4548,15 +4531,11 @@
       "track": "W"
     },
     "stone:采集工具____储藏": {
-      "breakthroughs": [
-        "stone:C5",
-        "stone:C7",
-        "stone:C9"
-      ],
+      "breakthroughs": [],
       "desc": "",
       "era": "stone",
       "id": "stone:采集工具____储藏",
-      "name_cn": "采集工具 ─→ 储藏",
+      "name_cn": "采集工具",
       "order": 0,
       "requires": [],
       "tier": 3,
@@ -4586,7 +4565,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:陆运_橇_滚木_驮畜",
-      "name_cn": "陆运(橇→滚木→驮畜)",
+      "name_cn": "陆运",
       "order": 0,
       "requires": [
         "stone:B1",
@@ -4624,7 +4603,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:陷阱_并行",
-      "name_cn": "陷阱(并行)",
+      "name_cn": "陷阱",
       "order": 0,
       "requires": [],
       "tier": 2,
@@ -4653,7 +4632,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:领地丧葬_领地_祖先",
-      "name_cn": "领地丧葬(领地/祖先)",
+      "name_cn": "领地丧葬",
       "order": 0,
       "requires": [
         "stone:A1",
@@ -4690,7 +4669,7 @@
       "desc": "",
       "era": "stone",
       "id": "stone:骨_角_象牙器",
-      "name_cn": "骨·角·象牙器 ──",
+      "name_cn": "骨·角·象牙器",
       "order": 0,
       "requires": [
         "stone:B3"
@@ -17592,7 +17571,7 @@
       "track": "iP"
     },
     "iron:iP5": {
-      "achievement": "iron:动力源_水车卧_立",
+      "achievement": "iron:proto_蒸汽",
       "annots_raw": "⊕iP11+iP12+火J(锅炉);→下时代种子",
       "attr_req": 3,
       "cost": 113,
@@ -19046,8 +19025,8 @@
       "track": "sE"
     },
     "steam:sE11": {
-      "achievement": "steam:竖井机械开采",
-      "annots_raw": "",
+      "achievement": "steam:竖井机械开采_开采塔",
+      "annots_raw": "⊕sE1 采煤",
       "attr_req": 4,
       "cost": 171,
       "desc": "",
@@ -22042,15 +22021,15 @@
       "track": "sV"
     },
     "steam:sV13": {
-      "achievement": "steam:机械化物流",
-      "annots_raw": "⊕sM 机械 / 制造",
+      "achievement": "steam:机械化物流_传送带___均分器___立交桥",
+      "annots_raw": "⊕sV12",
       "attr_req": 4,
-      "cost": 150,
+      "cost": 145,
       "desc": "",
       "effect": null,
       "era": "steam",
-      "group": "物流",
-      "group_annots_raw": "⊕sM 机械",
+      "group": "物流机械化",
+      "group_annots_raw": "⊕sV12 收费公路",
       "id": "steam:sV13",
       "layer": 1,
       "mat_req": {
@@ -22058,28 +22037,28 @@
       },
       "name_cn": "传送带(输送带)",
       "outputs": [],
-      "parent_id": "steam:sV12",
+      "parent_id": null,
       "requires": [
         "steam:sV12"
       ],
       "soft_requires": [],
       "station": true,
       "tags": [],
-      "tier": 1,
-      "time": 22.0,
+      "tier": 0,
+      "time": 22.4,
       "tool_req": [],
       "track": "sV"
     },
     "steam:sV14": {
-      "achievement": "steam:机械化物流",
-      "annots_raw": "",
+      "achievement": "steam:机械化物流_传送带___均分器___立交桥",
+      "annots_raw": "⊕sV13",
       "attr_req": 4,
-      "cost": 180,
+      "cost": 171,
       "desc": "",
       "effect": null,
       "era": "steam",
-      "group": "物流",
-      "group_annots_raw": "⊕sM 机械",
+      "group": "物流机械化",
+      "group_annots_raw": "⊕sV12 收费公路",
       "id": "steam:sV14",
       "layer": 2,
       "mat_req": {
@@ -22089,26 +22068,27 @@
       "outputs": [],
       "parent_id": "steam:sV13",
       "requires": [
-        "steam:sV13"
+        "steam:sV13",
+        "steam:sV12"
       ],
       "soft_requires": [],
       "station": true,
       "tags": [],
-      "tier": 2,
-      "time": 26.0,
+      "tier": 1,
+      "time": 25.6,
       "tool_req": [],
       "track": "sV"
     },
     "steam:sV15": {
-      "achievement": "steam:机械化物流",
-      "annots_raw": "",
+      "achievement": "steam:机械化物流_传送带___均分器___立交桥",
+      "annots_raw": "⊕sV14",
       "attr_req": 4,
-      "cost": 210,
+      "cost": 203,
       "desc": "",
       "effect": null,
       "era": "steam",
-      "group": "物流",
-      "group_annots_raw": "⊕sM 机械",
+      "group": "物流机械化",
+      "group_annots_raw": "⊕sV12 收费公路",
       "id": "steam:sV15",
       "layer": 3,
       "mat_req": {
@@ -22118,13 +22098,14 @@
       "outputs": [],
       "parent_id": "steam:sV14",
       "requires": [
-        "steam:sV14"
+        "steam:sV14",
+        "steam:sV12"
       ],
       "soft_requires": [],
       "station": true,
       "tags": [],
-      "tier": 3,
-      "time": 30.0,
+      "tier": 2,
+      "time": 29.4,
       "tool_req": [],
       "track": "sV"
     },
@@ -25375,7 +25356,7 @@
       "track": "J"
     },
     "stone:J7": {
-      "achievement": "stone:烹饪",
+      "achievement": "stone:取火___总开关",
       "annots_raw": "⊕容器 C6/陶器",
       "attr_req": 1,
       "cost": 108,
@@ -25406,7 +25387,7 @@
       "track": "J"
     },
     "stone:J8": {
-      "achievement": "stone:烹饪",
+      "achievement": "stone:取火___总开关",
       "annots_raw": "⊕陶器",
       "attr_req": 1,
       "cost": 116,
